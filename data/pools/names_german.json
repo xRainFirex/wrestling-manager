@@ -1,0 +1,31 @@
+{
+	"_comment": "The \"german\" name bank (German wrestlers - see NamePool). Each list replaces NamePool's built-in one; a mod can ship its own copy.",
+	"first_names": [
+		"Lukas", "Maximilian", "Sebastian", "Felix", "Jonas", "Niklas", "Tobias", "Matthias", "Florian", "Stefan", "Andreas", "Christian",
+		"Dominik", "Fabian", "Markus", "Wolfgang", "Klaus", "Heinrich", "Dieter", "Gunther", "Rudiger", "Bastian", "Leon", "Julian",
+		"Moritz", "Konrad", "Emil", "Wilhelm", "Friedrich", "Armin",
+		"Alexander", "Anton", "Benedikt", "Bernd", "Bjorn", "Carsten", "Daniel", "Dennis", "Detlef", "Dirk", "Erik", "Ernst", "Frank",
+		"Georg", "Gerhard", "Hans", "Harald", "Helmut", "Holger", "Horst", "Jan", "Jens", "Joachim", "Jorg", "Jurgen", "Kai", "Karl",
+		"Kevin", "Lars", "Lennart", "Manfred", "Marcel", "Martin", "Michael", "Nils", "Oliver", "Patrick", "Paul", "Peter", "Ralf",
+		"Reinhard", "Rolf", "Sascha", "Simon", "Sven", "Thomas", "Thorsten", "Timo", "Torben", "Ulrich", "Uwe", "Volker", "Werner"
+	],
+	"female_first_names": [
+		"Anna", "Lena", "Sophie", "Marie", "Laura", "Julia", "Hannah", "Lea", "Emma", "Nele", "Frieda", "Charlotte", "Klara", "Johanna",
+		"Katharina", "Sabine", "Ute", "Gisela", "Helga", "Ilse", "Brigitte", "Christel", "Elke", "Monika", "Andrea", "Birgit", "Carola",
+		"Dorothea", "Vroni", "Renate",
+		"Angelika", "Anke", "Anja", "Antje", "Bettina", "Claudia", "Corinna", "Daniela", "Doris", "Emilia", "Franziska", "Gabriele",
+		"Greta", "Heike", "Ines", "Jana", "Jessica", "Karin", "Kerstin", "Lara", "Lisa", "Luisa", "Maja", "Mareike", "Martina",
+		"Melanie", "Mia", "Nadine", "Nicole", "Petra", "Silke", "Simone", "Stefanie", "Susanne", "Svenja", "Tanja", "Theresa", "Ulrike",
+		"Vanessa", "Wiebke"
+	],
+	"last_names": [
+		"Muller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Schulz", "Hoffmann", "Koch", "Bauer",
+		"Richter", "Klein", "Wolf", "Schroeder", "Neumann", "Schwarz", "Zimmermann", "Braun", "Kruger", "Hofmann", "Hartmann", "Lange",
+		"Werner", "Krause", "Lehmann", "Schmid", "Huber", "Kaiser",
+		"Albrecht", "Arnold", "Baumann", "Beck", "Berger", "Bergmann", "Bohm", "Brandt", "Busch", "Dietrich", "Engel", "Frank", "Franke",
+		"Friedrich", "Fuchs", "Graf", "Gunther", "Haas", "Hahn", "Heinrich", "Herrmann", "Horn", "Jager", "Jung", "Kessler", "Kohler",
+		"Konig", "Kraus", "Kuhn", "Lorenz", "Ludwig", "Maier", "Mayer", "Moller", "Peters", "Pohl", "Roth", "Sauer", "Schafer",
+		"Scholz", "Schubert", "Schulte", "Schumacher", "Schuster", "Seidel", "Simon", "Sommer", "Stein", "Vogel", "Vogt",
+		"Walter", "Winkler", "Winter", "Ziegler"
+	]
+}

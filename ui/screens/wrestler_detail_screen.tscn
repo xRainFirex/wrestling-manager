@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c2l0nue22dfw"]
+
+[ext_resource type="Script" uid="uid://bwbwtirg06wr1" path="res://ui/screens/wrestler_detail_screen.gd" id="1_bv77c"]
+
+[node name="WrestlerDetailScreen" type="Control" unique_id=1771803278]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bv77c")
+
+[node name="Page" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

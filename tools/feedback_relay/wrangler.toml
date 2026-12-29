@@ -1,0 +1,8 @@
+# Cloudflare Worker settings for the feedback relay (used by the `wrangler` command - see README.md).
+name = "wm-feedback"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+
+# The two Discord webhook addresses are NOT written here - they are secrets, set with:
+#   npx wrangler secret put BUG_WEBHOOK_URL
+#   npx wrangler secret put MESSAGE_WEBHOOK_URL

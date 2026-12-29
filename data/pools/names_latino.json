@@ -1,0 +1,34 @@
+{
+	"_comment": "The \"latino\" name bank (Mexican wrestlers - see NamePool). Each list replaces NamePool's built-in one; a mod can ship its own copy.",
+	"first_names": [
+		"Mateo", "Santiago", "Diego", "Rafael", "Emilio", "Joaquin", "Alejandro", "Esteban", "Fernando", "Ricardo", "Salvador", "Gael",
+		"Andres", "Rodrigo", "Tomas", "Sergio", "Mauricio", "Emiliano", "Pablo", "Nestor", "Cesar", "Marco", "Vicente", "Ramon", "Julio",
+		"Arturo", "Renato", "Ignacio", "Leonel", "Octavio",
+		"Adrian", "Agustin", "Alberto", "Alfonso", "Alfredo", "Alonso", "Angel", "Antonio", "Armando", "Benito", "Bernardo", "Carlos",
+		"Cristian", "Daniel", "Eduardo", "Efrain", "Enrique", "Ernesto", "Eugenio", "Fabian", "Federico", "Felipe", "Francisco",
+		"Gabriel", "Gerardo", "Gilberto", "Gonzalo", "Guillermo", "Gustavo", "Hector", "Hugo", "Isaac", "Ismael", "Jaime", "Javier",
+		"Jesus", "Jorge", "Jose", "Juan", "Leonardo", "Lorenzo", "Luis", "Manuel", "Mario", "Martin", "Miguel", "Moises", "Nicolas",
+		"Omar", "Orlando", "Oscar", "Pedro", "Rafa", "Raul", "Rigoberto", "Roberto", "Rogelio", "Ruben", "Samuel", "Saul", "Teodoro",
+		"Ulises", "Valentin", "Victor", "Xavier"
+	],
+	"female_first_names": [
+		"Sofia", "Valentina", "Camila", "Isabella", "Lucia", "Ximena", "Renata", "Daniela", "Paulina", "Alejandra", "Carolina", "Fernanda",
+		"Gabriela", "Mariana", "Adriana", "Rosario", "Guadalupe", "Dulce", "Yolanda", "Marisol", "Perla", "Esperanza", "Consuelo",
+		"Beatriz", "Antonia", "Catalina", "Soledad", "Isadora", "Milagros", "Ines",
+		"Abril", "Alicia", "Ana", "Andrea", "Araceli", "Aurora", "Blanca", "Cecilia", "Claudia", "Cristina", "Diana", "Elisa", "Elvira",
+		"Estela", "Eva", "Flor", "Graciela", "Irene", "Itzel", "Jimena", "Juana", "Julieta", "Karina", "Laura", "Leticia", "Lorena",
+		"Luz", "Magdalena", "Margarita", "Maria", "Marta", "Mercedes", "Monica", "Natalia", "Noemi", "Olga", "Patricia", "Pilar",
+		"Raquel", "Rebeca", "Regina", "Rocio", "Sandra", "Silvia", "Susana", "Teresa", "Valeria", "Veronica", "Viviana", "Zoila"
+	],
+	"last_names": [
+		"Garcia", "Hernandez", "Martinez", "Lopez", "Gonzalez", "Rodriguez", "Perez", "Sanchez", "Ramirez", "Torres", "Flores", "Rivera",
+		"Gomez", "Diaz", "Cruz", "Morales", "Ortiz", "Gutierrez", "Chavez", "Ramos", "Jimenez", "Vargas", "Castillo", "Salazar", "Mendoza",
+		"Guerrero", "Medina", "Aguilar", "Delgado", "Nunez",
+		"Acosta", "Alvarado", "Alvarez", "Arellano", "Avila", "Barrera", "Benitez", "Bravo", "Cabrera", "Calderon", "Camacho", "Campos",
+		"Cardenas", "Carrillo", "Castro", "Cervantes", "Contreras", "Cortes", "Dominguez", "Duarte", "Escobar", "Espinoza", "Estrada",
+		"Fuentes", "Galindo", "Gallardo", "Guzman", "Herrera", "Ibarra", "Juarez", "Lara", "Leon", "Luna", "Maldonado", "Marquez",
+		"Mejia", "Miranda", "Molina", "Montoya", "Mora", "Navarro", "Orozco", "Pacheco", "Padilla", "Pena", "Quintero", "Rios", "Robles",
+		"Rojas", "Romero", "Rosales", "Ruiz", "Sandoval", "Santos", "Serrano", "Solis", "Soto", "Suarez", "Tapia", "Trevino", "Valdez",
+		"Valencia", "Vazquez", "Velasco", "Villanueva", "Zamora", "Zuniga"
+	]
+}

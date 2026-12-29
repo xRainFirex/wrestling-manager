@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b7tr6ouly427d"]
+
+[ext_resource type="Script" uid="uid://d3fh4qc8eb07c" path="res://ui/screens/main_layout.gd" id="1_cg2g2"]
+
+[node name="MainLayout" type="Control" unique_id=2060035956]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cg2g2")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1958894072]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="." unique_id=43383587]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBarPanel" type="PanelContainer" parent="RootVBox" unique_id=202434394]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="RootVBox/TopBarPanel" unique_id=636689678]
+layout_mode = 2
+
+[node name="SearchLineEdit" type="LineEdit" parent="RootVBox/TopBarPanel/TopBar" unique_id=1675679658]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+placeholder_text = "Search..."
+
+[node name="RightSpacer" type="Control" parent="RootVBox/TopBarPanel/TopBar" unique_id=2024032403]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HamburgerMenu" type="MenuButton" parent="RootVBox/TopBarPanel/TopBar" unique_id=25172281]
+layout_mode = 2
+text = "☰"
+
+[node name="DateLabel" type="Label" parent="RootVBox/TopBarPanel/TopBar" unique_id=1562379921]
+layout_mode = 2
+
+[node name="SimButton" type="Button" parent="RootVBox/TopBarPanel/TopBar" unique_id=62058957]
+layout_mode = 2
+text = "Sim to Next Day"
+
+[node name="BodyHBox" type="HBoxContainer" parent="RootVBox" unique_id=1310977781]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SidebarPanel" type="PanelContainer" parent="RootVBox/BodyHBox" unique_id=505445652]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Sidebar" type="ScrollContainer" parent="RootVBox/BodyHBox/SidebarPanel" unique_id=64737590]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="SidebarList" type="VBoxContainer" parent="RootVBox/BodyHBox/SidebarPanel/Sidebar" unique_id=505576930]
+layout_mode = 2
+
+[node name="ContentArea" type="MarginContainer" parent="RootVBox/BodyHBox" unique_id=800262610]
+layout_mode = 2
+size_flags_horizontal = 3

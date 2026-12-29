@@ -1,0 +1,412 @@
+{
+	"_comment": "The gimmick catalogue (see Gimmicks). Each: blurb, side (Face, Heel, Tweener or Either), needs (attribute -> weight, about 1 in total), flavor (plain, menace, showman, technical, outlaw, mystery, hero - picks nicknames and ring names), and optional age_min / age_max / weight_min / weight_max (lbs) / nationality (\"American\" or \"not American\"). A mod's gimmicks.json is merged on top (\"replace_all\": true replaces it).",
+	"gimmicks": {
+		"None": {
+			"blurb": "No character: just a wrestler. Safe, but the fans never fall in love.",
+			"side": "Either",
+			"needs": {},
+			"flavor": "plain"
+		},
+		"Charismatic Showman": {
+			"blurb": "Larger than life, works the crowd and lives for the spotlight.",
+			"side": "Either",
+			"needs": {
+				"charisma": 0.35,
+				"mic_skills": 0.35,
+				"star_power": 0.15,
+				"flair": 0.15
+			},
+			"flavor": "showman"
+		},
+		"Cocky Veteran": {
+			"blurb": "Been there, done that, and will tell you all about it.",
+			"side": "Heel",
+			"age_min": 32,
+			"needs": {
+				"mic_skills": 0.3,
+				"star_power": 0.3,
+				"composure": 0.2,
+				"leadership": 0.2
+			},
+			"flavor": "showman"
+		},
+		"Underdog": {
+			"blurb": "Smaller, scrappier and never says die. The crowd roots for them.",
+			"side": "Face",
+			"weight_max": 235,
+			"needs": {
+				"determination": 0.4,
+				"bravery": 0.3,
+				"selling": 0.3
+			},
+			"flavor": "hero"
+		},
+		"Silent Enforcer": {
+			"blurb": "Says nothing, hits hard, and stares.",
+			"side": "Heel",
+			"needs": {
+				"brawling": 0.3,
+				"powerhouse": 0.3,
+				"aggression": 0.2,
+				"strength": 0.2
+			},
+			"flavor": "menace"
+		},
+		"Monster Heel": {
+			"blurb": "An unstoppable, terrifying giant.",
+			"side": "Heel",
+			"weight_min": 240,
+			"needs": {
+				"powerhouse": 0.35,
+				"strength": 0.35,
+				"aggression": 0.15,
+				"star_power": 0.15
+			},
+			"flavor": "menace"
+		},
+		"Technical Purist": {
+			"blurb": "A serious student of the mat who respects the craft.",
+			"side": "Either",
+			"needs": {
+				"technical": 0.35,
+				"submission": 0.25,
+				"composure": 0.2,
+				"work_rate": 0.2
+			},
+			"flavor": "technical"
+		},
+		"Hardcore Icon": {
+			"blurb": "Bleeds for the fans and will fight anywhere.",
+			"side": "Either",
+			"needs": {
+				"hardcore": 0.4,
+				"bravery": 0.25,
+				"resilience": 0.2,
+				"aggression": 0.15
+			},
+			"flavor": "menace"
+		},
+		"Masked Mystery": {
+			"blurb": "Nobody knows who is under the mask. Everyone wants to.",
+			"side": "Either",
+			"needs": {
+				"flair": 0.3,
+				"agility": 0.2,
+				"aerial_ability": 0.2,
+				"charisma": 0.3
+			},
+			"flavor": "mystery"
+		},
+		"Corporate Suit": {
+			"blurb": "Smooth, arrogant, and always at the top of the food chain.",
+			"side": "Heel",
+			"needs": {
+				"mic_skills": 0.4,
+				"charisma": 0.3,
+				"leadership": 0.3
+			},
+			"flavor": "showman"
+		},
+		"Rebel Outsider": {
+			"blurb": "Plays by nobody's rules, and the crowd loves them for it.",
+			"side": "Either",
+			"needs": {
+				"charisma": 0.3,
+				"aggression": 0.3,
+				"bravery": 0.2,
+				"star_power": 0.2
+			},
+			"flavor": "outlaw"
+		},
+		"High-Flying Daredevil": {
+			"blurb": "Flips, dives and takes the risks no one else will.",
+			"side": "Face",
+			"age_max": 33,
+			"needs": {
+				"high_flying": 0.35,
+				"aerial_ability": 0.25,
+				"agility": 0.2,
+				"bravery": 0.2
+			},
+			"flavor": "hero"
+		},
+		"Fan Favourite": {
+			"blurb": "The genuine article: the good guy everyone wants to win.",
+			"side": "Face",
+			"needs": {
+				"charisma": 0.3,
+				"star_power": 0.3,
+				"determination": 0.2,
+				"selling": 0.2
+			},
+			"flavor": "hero"
+		},
+		"Foreign Menace": {
+			"blurb": "An outsider with a sneer, who looks down on the local heroes.",
+			"side": "Heel",
+			"nationality": "not American",
+			"needs": {
+				"aggression": 0.3,
+				"technical": 0.2,
+				"mic_skills": 0.2,
+				"star_power": 0.3
+			},
+			"flavor": "menace"
+		},
+		"Patriot": {
+			"blurb": "Wraps themselves in the flag and the crowd salutes.",
+			"side": "Face",
+			"nationality": "American",
+			"needs": {
+				"charisma": 0.3,
+				"mic_skills": 0.25,
+				"determination": 0.25,
+				"strength": 0.2
+			},
+			"flavor": "hero"
+		},
+		"Comedy Act": {
+			"blurb": "Gets the laughs, and is much better than they look.",
+			"side": "Either",
+			"needs": {
+				"charisma": 0.4,
+				"mic_skills": 0.3,
+				"flair": 0.3
+			},
+			"flavor": "showman"
+		},
+		"Cult Leader": {
+			"blurb": "Speaks softly, and a whole following hangs on every word.",
+			"side": "Heel",
+			"needs": {
+				"mic_skills": 0.35,
+				"charisma": 0.3,
+				"leadership": 0.2,
+				"star_power": 0.15
+			},
+			"flavor": "mystery"
+		},
+		"Street Brawler": {
+			"blurb": "Tough as nails, from the wrong side of town.",
+			"side": "Either",
+			"needs": {
+				"brawling": 0.4,
+				"aggression": 0.3,
+				"resilience": 0.3
+			},
+			"flavor": "menace"
+		},
+		"Ring General": {
+			"blurb": "The smartest man in the ring: always ten moves ahead.",
+			"side": "Either",
+			"needs": {
+				"vision": 0.3,
+				"work_rate": 0.3,
+				"selling": 0.2,
+				"leadership": 0.2
+			},
+			"flavor": "technical"
+		},
+		"Living Legend": {
+			"blurb": "A name from another era, still here and still respected.",
+			"side": "Face",
+			"age_min": 36,
+			"needs": {
+				"star_power": 0.4,
+				"mic_skills": 0.3,
+				"composure": 0.3
+			},
+			"flavor": "hero"
+		},
+		"Submission Hunter": {
+			"blurb": "Locks it in and waits for the tap - there's no escaping the hold once it's on.",
+			"side": "Either",
+			"needs": {
+				"submission": 0.45,
+				"technical": 0.25,
+				"composure": 0.15,
+				"aggression": 0.15
+			},
+			"flavor": "technical"
+		},
+		"Wrecking Machine": {
+			"blurb": "A blunt instrument built to run through people.",
+			"side": "Heel",
+			"needs": {
+				"strength": 0.35,
+				"powerhouse": 0.3,
+				"brawling": 0.2,
+				"aggression": 0.15
+			},
+			"flavor": "menace"
+		},
+		"Anti-Hero": {
+			"blurb": "Doesn't play by anyone's rulebook, but the crowd is on their side anyway.",
+			"side": "Tweener",
+			"needs": {
+				"charisma": 0.3,
+				"aggression": 0.25,
+				"determination": 0.25,
+				"bravery": 0.2
+			},
+			"flavor": "outlaw"
+		},
+		"Trickster": {
+			"blurb": "Mischief and misdirection - you never quite know which way they'll jump.",
+			"side": "Tweener",
+			"needs": {
+				"flair": 0.35,
+				"agility": 0.25,
+				"charisma": 0.2,
+				"composure": 0.2
+			},
+			"flavor": "outlaw"
+		},
+		"Veteran Mentor": {
+			"blurb": "The wise old head who has seen it all and is happy to pass it on.",
+			"side": "Face",
+			"age_min": 38,
+			"needs": {
+				"leadership": 0.35,
+				"composure": 0.3,
+				"star_power": 0.2,
+				"determination": 0.15
+			},
+			"flavor": "hero"
+		},
+		"Vicious Sadist": {
+			"blurb": "Enjoys the damage more than the win.",
+			"side": "Heel",
+			"needs": {
+				"aggression": 0.4,
+				"hardcore": 0.25,
+				"brawling": 0.2,
+				"resilience": 0.15
+			},
+			"flavor": "menace"
+		},
+		"Weapon Master": {
+			"blurb": "A chair, a table, a ladder - whatever's nearest becomes the weapon of choice.",
+			"side": "Heel",
+			"needs": {
+				"hardcore": 0.35,
+				"aggression": 0.3,
+				"flair": 0.2,
+				"bravery": 0.15
+			},
+			"flavor": "menace"
+		},
+		"Prodigy": {
+			"blurb": "Too good, too young, and already being talked about as the future.",
+			"side": "Face",
+			"age_max": 25,
+			"needs": {
+				"star_power": 0.3,
+				"work_rate": 0.3,
+				"determination": 0.25,
+				"charisma": 0.15
+			},
+			"flavor": "hero"
+		},
+		"Old-School Grinder": {
+			"blurb": "A throwback to a rougher era, and not shy about saying so.",
+			"side": "Heel",
+			"age_min": 34,
+			"needs": {
+				"technical": 0.3,
+				"resilience": 0.3,
+				"composure": 0.2,
+				"aggression": 0.2
+			},
+			"flavor": "menace"
+		},
+		"Glamorous Diva": {
+			"blurb": "Too beautiful, too important, and always happy to remind you.",
+			"side": "Heel",
+			"needs": {
+				"flair": 0.4,
+				"charisma": 0.3,
+				"composure": 0.3
+			},
+			"flavor": "showman"
+		},
+		"Fired-Up Brawler": {
+			"blurb": "Runs on heart and adrenaline, and never backs down from a fight.",
+			"side": "Face",
+			"needs": {
+				"aggression": 0.3,
+				"bravery": 0.3,
+				"brawling": 0.25,
+				"determination": 0.15
+			},
+			"flavor": "hero"
+		},
+		"Chaotic Wildcard": {
+			"blurb": "Nobody - the fans, the opponent, even themselves - knows what they'll do next.",
+			"side": "Tweener",
+			"needs": {
+				"flair": 0.3,
+				"aggression": 0.25,
+				"charisma": 0.25,
+				"bravery": 0.2
+			},
+			"flavor": "outlaw"
+		},
+		"Company Man": {
+			"blurb": "Follows the rules, respects the office, and always does it the right way.",
+			"side": "Face",
+			"needs": {
+				"composure": 0.3,
+				"leadership": 0.25,
+				"mic_skills": 0.25,
+				"determination": 0.2
+			},
+			"flavor": "hero"
+		},
+		"Aerial Assassin": {
+			"blurb": "Flies just as high as anyone, but lands with malice.",
+			"side": "Heel",
+			"needs": {
+				"aerial_ability": 0.35,
+				"high_flying": 0.25,
+				"aggression": 0.2,
+				"agility": 0.2
+			},
+			"flavor": "menace"
+		},
+		"Foreign Aristocrat": {
+			"blurb": "Looks down on the locals from a great and expensive height.",
+			"side": "Heel",
+			"nationality": "not American",
+			"needs": {
+				"mic_skills": 0.3,
+				"charisma": 0.25,
+				"composure": 0.25,
+				"flair": 0.2
+			},
+			"flavor": "mystery"
+		},
+		"Rising Powerhouse": {
+			"blurb": "Big, athletic, and only getting started.",
+			"side": "Either",
+			"needs": {
+				"powerhouse": 0.35,
+				"strength": 0.3,
+				"work_rate": 0.2,
+				"determination": 0.15
+			},
+			"flavor": "hero"
+		},
+		"Cerebral Assassin": {
+			"blurb": "Plans three moves ahead and never breaks a sweat doing it.",
+			"side": "Heel",
+			"needs": {
+				"vision": 0.35,
+				"technical": 0.3,
+				"composure": 0.2,
+				"aggression": 0.15
+			},
+			"flavor": "technical"
+		}
+	}
+}

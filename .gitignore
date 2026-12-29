@@ -1,0 +1,25 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported games (too big for GitHub, and the September 2026 ones contain old webhooks)
+/builds/
+
+# Local save data
+/saves/
+
+# Temporary copy of docs/ made for reading
+/docs-readable/
+
+# Personal Claude settings
+.claude/settings.local.json
+
+# Cloudflare Worker: caches, packages and local secrets
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+
+# Windows clutter
+Thumbs.db
+desktop.ini

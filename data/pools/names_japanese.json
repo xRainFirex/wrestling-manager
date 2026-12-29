@@ -1,0 +1,30 @@
+{
+	"_comment": "The \"japanese\" name bank (Japanese wrestlers, romanized First Last - see NamePool). Each list replaces NamePool's built-in one; a mod can ship its own copy.",
+	"first_names": [
+		"Kenji", "Hiroshi", "Takashi", "Daisuke", "Ryota", "Kazuki", "Shingo", "Yuto", "Haruto", "Sota", "Kenta", "Ren", "Ryo", "Shun",
+		"Taiga", "Kaito", "Riku", "Akira", "Naoki", "Yusuke", "Tatsuya", "Masato", "Kosuke", "Hayato", "Ryosuke", "Shohei", "Tomoya",
+		"Yuki", "Daichi", "Kohei",
+		"Atsushi", "Daiki", "Eiji", "Genki", "Goro", "Hajime", "Haruki", "Hideo", "Hikaru", "Hiroki", "Ichiro", "Isamu", "Jiro", "Jun",
+		"Junichi", "Katsuo", "Kazuya", "Keisuke", "Kiyoshi", "Koji", "Makoto", "Masaki", "Masahiro", "Minoru", "Mitsuru", "Naoya",
+		"Noboru", "Osamu", "Ryuji", "Satoshi", "Seiji", "Shinji", "Shinya", "Shota", "Sho", "Susumu", "Takeru", "Takumi", "Taro",
+		"Tetsuya", "Toru", "Tsubasa", "Wataru", "Yamato", "Yasuo", "Yoshiaki", "Yoshio", "Yuji", "Yuma", "Yusei"
+	],
+	"female_first_names": [
+		"Aiko", "Haruka", "Yui", "Sakura", "Nanami", "Rina", "Emi", "Miku", "Airi", "Hina", "Yuna", "Kokoro", "Mio", "Saki", "Ayaka",
+		"Chika", "Nozomi", "Riko", "Sora", "Yumi", "Kanako", "Megumi", "Natsuki", "Reina", "Asuka", "Mai", "Kotone", "Ami", "Izumi",
+		"Yoshiko",
+		"Akane", "Aoi", "Arisa", "Ayano", "Chiharu", "Chinatsu", "Eri", "Erika", "Fumiko", "Hanae", "Harumi", "Hikari", "Hitomi",
+		"Kaede", "Kana", "Kaori", "Kasumi", "Keiko", "Kyoko", "Mariko", "Masami", "Mayu", "Midori", "Minami", "Misaki", "Moeka",
+		"Momoka", "Nana", "Noriko", "Rei", "Rin", "Sae", "Sayaka", "Shiori", "Suzu", "Tamaki", "Tomoko", "Tsukasa", "Wakana", "Yoko"
+	],
+	"last_names": [
+		"Sato", "Suzuki", "Takahashi", "Tanaka", "Watanabe", "Ito", "Yamamoto", "Nakamura", "Kobayashi", "Kato", "Yoshida", "Yamada",
+		"Sasaki", "Yamaguchi", "Matsumoto", "Inoue", "Kimura", "Shimizu", "Hayashi", "Saito", "Ishikawa", "Ogawa", "Fujita", "Okada",
+		"Goto", "Nakagawa", "Harada", "Mori", "Endo", "Aoki",
+		"Abe", "Arai", "Chiba", "Fujii", "Fujimoto", "Fukuda", "Hasegawa", "Hashimoto", "Hirano", "Ikeda", "Imai", "Ishida", "Ishii",
+		"Iwasaki", "Kaneko", "Kikuchi", "Kinoshita", "Kondo", "Kubo", "Maeda", "Maruyama", "Masuda", "Matsuda", "Miura", "Miyamoto",
+		"Miyazaki", "Murakami", "Murata", "Nagai", "Nakajima", "Nakano", "Nakayama", "Nishimura", "Noguchi", "Nomura", "Ono", "Ota",
+		"Sakai", "Sakamoto", "Sakurai", "Shibata", "Sugiyama", "Takada", "Takeda", "Takeuchi", "Tamura", "Ueda", "Uchida", "Wada",
+		"Yamashita", "Yamazaki", "Yano", "Yokoyama"
+	]
+}

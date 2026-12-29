@@ -1,0 +1,107 @@
+{
+	"_comment": "Nicknames by gimmick flavor (see NamePool.get_random_nickname and Gimmicks' \"flavor\" tags: plain, menace, showman, technical, outlaw, mystery, hero), stored without quotation marks. ring_name_words feeds NamePool.suggest_ring_names. A mod's copy replaces this file.",
+	"flavors": {
+		"menace": [
+			"The Destroyer", "The Machine", "The Predator", "Savage", "The Beast", "The Enforcer", "Relentless", "The Butcher", "The Brute",
+			"The Juggernaut", "The Behemoth", "The Reaper", "The Wrecking Ball", "The Executioner", "The Monster", "The Animal", "The Hammer",
+			"The Mauler", "The Punisher", "The Crusher", "The Grizzly", "The Bulldozer", "The Warlord", "The Tyrant", "The Menace",
+			"The Nightmare", "The Terror", "The Ravager", "The Headhunter", "The Bonecrusher", "Mad Dog", "Pitbull", "The Rottweiler",
+			"The Wolf", "The Jackal", "The Hyena", "The Viper", "The Cobra", "The Scorpion", "The Barbarian", "The Viking", "The Gladiator",
+			"The Titan", "The Giant", "The Colossus", "The Mountain", "The Avalanche", "The Earthquake", "The Storm", "The Hurricane",
+			"The Tornado", "The Wrecker", "The Demolisher", "The Annihilator", "The Exterminator", "The Slaughterhouse", "Iron Fist",
+			"Sledgehammer", "Stonewall", "The Anvil", "The Brick Wall", "Cold Steel", "The Grinder", "The Mangler", "The Twister",
+			"Big Bad", "The Bruiser", "The Bouncer", "The Heavyweight Hitman", "The Walking Wrecking Crew", "The Ironclad", "The Unstoppable",
+			"The Immovable", "The Unbreakable", "The Kingslayer", "The Widowmaker", "The Bloodhound", "The Hellhound", "The Rampage",
+			"The Carnage", "The Havoc", "The Onslaught", "The Blitz", "The Siege Engine"
+		],
+		"showman": [
+			"Showtime", "Golden", "Golden Boy", "The Showstopper", "The Main Attraction", "The Headliner", "The Sensation", "The Spectacle",
+			"The Superstar", "The Megastar", "The Icon", "The Entertainer", "The Performer", "The Star of Stars", "The Marquee", "The Spotlight",
+			"Mr. Excitement", "Mr. Saturday Night", "Mr. Primetime", "Mr. Money", "The Million Dollar Smile", "Hollywood", "Vegas",
+			"Broadway", "The Maestro", "The Ringmaster", "The Crowd Pleaser", "The Heartbreaker", "The Charmer", "The Smooth Operator",
+			"Slick", "Flash", "Dazzle", "The Diamond", "The Gem", "The Jewel", "The Crown Jewel", "Mr. Glamour", "The Glitter",
+			"The Sparkle", "The Dynamo", "The Electric One", "Live Wire", "The Firecracker", "The Firework", "Boom Boom", "Pizzazz",
+			"The Swagger", "The Strut", "The Peacock", "The Playboy", "The Jet Setter", "High Society", "The Big Deal", "The Big Ticket",
+			"The Prize", "The Draw", "The Box Office", "The Franchise", "The Face of the Future", "The Talk of the Town", "The Buzz",
+			"The Hype", "The Viral Sensation", "The Influencer", "The Trendsetter", "The Style Icon", "The Supermodel", "The Diva",
+			"The Queen of the Ring", "The Prince", "The Princess", "His Majesty", "Her Majesty", "The Sultan of Style", "The Wizard",
+			"The Magician", "The Illusionist", "The Maverick Showman", "The Charisma Machine"
+		],
+		"technical": [
+			"The Architect", "The Technician", "The Professor", "The Scientist", "The Surgeon", "The Craftsman", "The Mastermind",
+			"The Engineer", "The Mechanic", "The Machinist", "The Tactician", "The Strategist", "The Chess Master", "The Grandmaster",
+			"The Genius", "The Brain", "The Thinker", "The Analyst", "The Calculator", "The Computer", "The Algorithm", "The Clockwork",
+			"The Metronome", "The Precision Machine", "The Perfectionist", "The Purist", "The Stylist", "The Artist", "The Painter",
+			"The Sculptor", "The Composer", "The Conductor", "The Virtuoso", "The Prodigy", "The Natural", "The Student", "The Scholar",
+			"The Doctor", "Doc", "The Pharmacist", "The Chemist", "The Physicist", "The Mathematician", "The Accountant", "The Lawyer",
+			"The Judge", "The Referee's Nightmare", "The Submission Specialist", "The Joint Lock", "The Pretzel", "The Octopus",
+			"The Anaconda", "The Python", "The Boa", "The Vice", "The Clamp", "The Wrench", "The Crank", "The Twist", "The Stretch",
+			"The Tap-Out Artist", "The Mat Wizard", "The Mat Master", "The Grappler", "The Wrestler's Wrestler", "Mr. Fundamentals",
+			"The Textbook", "The Blueprint", "The Standard", "The Benchmark", "The Measuring Stick", "The Gold Standard", "The Clinic",
+			"Mr. Five Stars", "The Workhorse", "The Iron Man", "Mr. Consistency", "The Ring General", "The Field Marshal", "The Commander"
+		],
+		"outlaw": [
+			"The Outlaw", "The Wildcard", "The Rebel", "The Maverick", "The Renegade", "The Rogue", "The Bandit", "The Desperado",
+			"The Gunslinger", "The Drifter", "The Rambler", "The Wanderer", "The Nomad", "The Vagabond", "The Rolling Stone", "The Loner",
+			"The Lone Wolf", "The Black Sheep", "The Misfit", "The Troublemaker", "The Hell Raiser", "The Rabble Rouser", "The Firestarter",
+			"The Anarchist", "The Punk", "The Rocker", "The Headbanger", "The Biker", "The Road Warrior", "The Highwayman", "The Smuggler",
+			"The Pirate", "The Buccaneer", "The Scoundrel", "The Rascal", "The Scallywag", "The Wise Guy", "The Hustler", "The Grifter",
+			"The Con Artist", "The Card Shark", "The Gambler", "The High Roller", "The Joker", "The Trickster", "The Prankster",
+			"The Loose Cannon", "The Live Grenade", "The Time Bomb", "The Powder Keg", "The Hothead", "The Madman", "The Lunatic",
+			"The Maniac", "The Wild Child", "The Wild Thing", "The Untamed", "The Unpredictable", "The X-Factor", "The Chaos Theory",
+			"The Agent of Chaos", "The Storm Chaser", "The Daredevil", "The Stuntman", "The Crash Test Dummy", "The Human Highlight Reel",
+			"The Backyard Brawler", "The Barroom Brawler", "The Street Fighter", "The Alley Cat", "The Stray", "The Mutt", "The Scrapper",
+			"Rowdy", "Reckless", "Dirty", "The Dirty Dog", "The Snake Oil Salesman", "The Moonshiner", "The Bootlegger"
+		],
+		"mystery": [
+			"The Enigma", "The Phantom", "The Ghost", "The Shade", "The Shadow", "The Specter", "The Wraith", "The Apparition", "The Spirit",
+			"The Mystic", "The Oracle", "The Prophet", "The Seer", "The Sorcerer", "The Warlock", "The Alchemist", "The Shaman",
+			"The Hermit", "The Monk", "The Stranger", "The Unknown", "The Nameless", "The Faceless", "The Masked One", "The Mask",
+			"The Veil", "The Riddle", "The Puzzle", "The Question", "The Cipher", "The Code", "The Secret", "The Silent One", "The Whisper",
+			"The Echo", "The Mirage", "The Illusion", "The Eclipse", "The Midnight", "The Night Owl", "The Raven", "The Crow", "The Moth",
+			"The Black Cat", "The Fox", "The Chameleon", "The Serpent", "The Sphinx", "The Pharaoh", "The Samurai", "The Ninja",
+			"The Assassin", "The Silent Assassin", "The Hidden Blade", "The Dagger", "The Stiletto", "The Ghost Blade", "The Poltergeist",
+			"The Haunt", "The Curse", "The Omen", "The Harbinger", "The Messenger", "The Watcher", "The Sentinel", "The Guardian of Secrets",
+			"The Keeper", "The Gatekeeper", "The Collector", "The Undertow", "The Abyss", "The Void", "The Darkness", "The Dusk",
+			"The Twilight", "The Fog", "The Mist", "The Smoke", "Smoke and Mirrors"
+		],
+		"hero": [
+			"The Hero", "The Champion", "The Fighter", "The Guardian", "The Favourite", "Lightning", "The Phenom", "Untouchable",
+			"The Natural", "Golden Boy", "The All-American", "The People's Champion", "The Hometown Hero", "The Local Legend",
+			"The Everyman", "The Working Man", "The Blue-Collar Brawler", "The Underdog", "The Comeback Kid", "The Kid", "The Wonder Kid",
+			"The Whiz Kid", "The Boy Wonder", "The Golden Child", "The Chosen One", "The Future", "The Next Big Thing", "The Rising Sun",
+			"The Rocket", "The Shooting Star", "The Comet", "The Flash", "The Bolt", "The Spark", "The Firebrand", "The Heart",
+			"Heart of Gold", "Heart of a Lion", "Braveheart", "Lionheart", "The Lion", "The Tiger", "The Eagle", "The Falcon", "The Hawk",
+			"The Phoenix", "The Stallion", "The Mustang", "The Thoroughbred", "The Knight", "The Paladin", "The Crusader", "The Defender",
+			"The Protector", "The Patriot", "The Soldier", "The Captain", "The Sergeant", "The Ace", "The Pilot", "The Skywalker",
+			"The High Flyer", "The Human Missile", "The Missile", "The Cannonball", "The Firefighter", "The Lifeguard", "The Good Guy",
+			"Mr. Nice Guy", "The Gentleman", "The Sportsman", "The True Believer", "The Dreamer", "The Believer", "The Spirit of the Sport",
+			"The Last Hope", "The Light", "The Beacon", "The Sunshine", "The Smile"
+		],
+		"plain": [
+			"Iron", "The Pro", "The Veteran", "The Journeyman", "The Grinder", "Steady", "Solid", "Big", "The Big Man", "Tiny", "Mighty",
+			"Quick", "Speedy", "Slim", "Stretch", "Tank", "Bull", "Buck", "Moose", "Bear", "The Bear", "Hoss", "Rock", "Rocky", "Stone",
+			"Flint", "Granite", "Chief", "Doc", "Coach", "Sarge", "Skip", "Ace", "Duke", "Kid", "Junior", "Senior", "Pops", "Red", "Blue",
+			"Lefty", "Southpaw", "Hands", "Stonehands", "Two-Time", "Double Trouble", "Triple Threat", "The Closer", "The Finisher",
+			"The Specialist", "The Pro's Pro", "The Handyman", "The Utility Man", "The Glue", "The Anchor", "The Backbone", "The Rock",
+			"The Mainstay", "The Regular", "The Mainliner", "The Road Dog", "Mile Marker", "The Traveller", "The Local", "Old Reliable",
+			"The Reliable One", "Dependable", "No Frills", "No Nonsense", "Straight Shooter", "The Straight Man", "The Honest One",
+			"The Quiet Man", "The Nice Guy", "The Tough Guy", "The Hard Case", "The Hard Worker", "Mr. Reliable"
+		]
+	},
+	"ring_name_words": {
+		"plain": {"adjectives": ["Solid", "Steady", "Familiar", "Dependable", "Honest"], "nouns": ["Wrestler", "Competitor", "Pro", "Veteran", "Grappler"]},
+		"menace": {"adjectives": ["Savage", "Merciless", "Brutal", "Ruthless", "Vicious", "Relentless", "Feral", "Grim", "Wicked"],
+			"nouns": ["Beast", "Destroyer", "Behemoth", "Reaper", "Juggernaut", "Enforcer", "Butcher", "Warlord", "Titan"]},
+		"showman": {"adjectives": ["Dazzling", "Electric", "Golden", "Spectacular", "Sensational", "Glamorous", "Magnificent", "Fabulous"],
+			"nouns": ["Showman", "Icon", "Sensation", "Star", "Showstopper", "Headliner", "Superstar", "Attraction"]},
+		"technical": {"adjectives": ["Precision", "Surgical", "Methodical", "Calculated", "Flawless", "Clinical", "Textbook"],
+			"nouns": ["Technician", "Professor", "Scientist", "Craftsman", "Mastermind", "Architect", "Surgeon", "Tactician"]},
+		"outlaw": {"adjectives": ["Renegade", "Reckless", "Wild", "Rogue", "Untamed", "Rowdy", "Lawless", "Dirty"],
+			"nouns": ["Outlaw", "Rebel", "Maverick", "Renegade", "Wildcard", "Desperado", "Drifter", "Troublemaker"]},
+		"mystery": {"adjectives": ["Masked", "Shadow", "Phantom", "Hidden", "Silent", "Midnight", "Veiled"],
+			"nouns": ["Mystery", "Enigma", "Phantom", "Ghost", "Shade", "Specter", "Stranger", "Oracle"]},
+		"hero": {"adjectives": ["Fearless", "Valiant", "Golden", "True", "Brave", "Mighty", "Noble"],
+			"nouns": ["Hero", "Champion", "Fighter", "Guardian", "Favourite", "Crusader", "Knight", "Defender"]}
+	}
+}

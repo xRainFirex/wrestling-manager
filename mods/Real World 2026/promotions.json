@@ -1,0 +1,367 @@
+[
+	{
+		"name": "World Wrestling Entertainment", "abbreviation": "WWE", "tier": "Global", "style": "Sports Entertainment",
+		"accent_color": "#e2231a", "home_region": "US East Coast", "roster_size": 190,
+		"description": "The biggest wrestling company on the planet: three brands, stadium shows and a global TV empire. Expectations could not be higher.",
+		"reputation": {"fans": 95, "tv": 95, "venues": 90},
+		"brands": [{"name": "Raw", "color": "#e2231a"}, {"name": "SmackDown", "color": "#1e6bff"}, {"name": "NXT", "color": "#d4a017"}],
+		"titles": [
+			{"name": "Undisputed WWE Championship", "type": "Singles", "prestige": 98, "brand": "SmackDown"},
+			{"name": "World Heavyweight Championship", "type": "Singles", "prestige": 96, "brand": "Raw"},
+			{"name": "WWE Women's Championship", "type": "Singles", "division": "Women's", "prestige": 90, "brand": "SmackDown"},
+			{"name": "Women's World Championship", "type": "Singles", "division": "Women's", "prestige": 90, "brand": "Raw"},
+			{"name": "WWE Intercontinental Championship", "type": "Singles", "prestige": 82, "brand": "Raw"},
+			{"name": "WWE United States Championship", "type": "Singles", "prestige": 80, "brand": "SmackDown"},
+			{"name": "Women's Intercontinental Championship", "type": "Singles", "division": "Women's", "prestige": 72, "brand": "Raw"},
+			{"name": "Women's United States Championship", "type": "Singles", "division": "Women's", "prestige": 70, "brand": "SmackDown"},
+			{"name": "World Tag Team Championship", "type": "Tag Team", "prestige": 74, "brand": "Raw"},
+			{"name": "WWE Tag Team Championship", "type": "Tag Team", "prestige": 74, "brand": "SmackDown"},
+			{"name": "WWE Women's Tag Team Championship", "type": "Tag Team", "division": "Women's", "prestige": 66, "brand": "Raw"},
+			{"name": "NXT Championship", "type": "Singles", "prestige": 75, "brand": "NXT"},
+			{"name": "NXT Women's Championship", "type": "Singles", "division": "Women's", "prestige": 68, "brand": "NXT"},
+			{"name": "NXT North American Championship", "type": "Singles", "prestige": 60, "brand": "NXT"},
+			{"name": "NXT Women's North American Championship", "type": "Singles", "division": "Women's", "prestige": 55, "brand": "NXT"},
+			{"name": "NXT Tag Team Championship", "type": "Tag Team", "prestige": 55, "brand": "NXT"}
+		],
+		"tv_shows": [
+			{"name": "Monday Night Raw", "weekday": "Monday", "network": "Netflix", "brand": "Raw"},
+			{"name": "Friday Night SmackDown", "weekday": "Friday", "network": "USA Network", "brand": "SmackDown"},
+			{"name": "WWE NXT", "weekday": "Tuesday", "network": "The CW", "brand": "NXT"}
+		],
+		"flagship": "WrestleMania", "flagship_month": 4
+	},
+	{
+		"name": "All Elite Wrestling", "abbreviation": "AEW", "tier": "Global", "style": "Balanced",
+		"accent_color": "#c9a646", "home_region": "US South", "roster_size": 140,
+		"description": "The wrestler-first alternative: work-rate, long-form matches and a loyal hardcore fanbase, with a deep roster and big stadium ambitions.",
+		"reputation": {"fans": 80, "tv": 82, "venues": 75},
+		"titles": [
+			{"name": "AEW World Championship", "type": "Singles", "prestige": 95},
+			{"name": "AEW Women's World Championship", "type": "Singles", "division": "Women's", "prestige": 88},
+			{"name": "AEW International Championship", "type": "Singles", "prestige": 80},
+			{"name": "AEW TNT Championship", "type": "Singles", "prestige": 78},
+			{"name": "AEW Continental Championship", "type": "Singles", "prestige": 74},
+			{"name": "AEW TBS Championship", "type": "Singles", "division": "Women's", "prestige": 72},
+			{"name": "AEW World Tag Team Championship", "type": "Tag Team", "prestige": 72},
+			{"name": "AEW World Trios Championship", "type": "Trios", "prestige": 62},
+			{"name": "AEW Women's World Tag Team Championship", "type": "Tag Team", "division": "Women's", "prestige": 60}
+		],
+		"tv_shows": [
+			{"name": "AEW Dynamite", "weekday": "Wednesday", "network": "TBS"},
+			{"name": "AEW Collision", "weekday": "Saturday", "network": "TNT"}
+		],
+		"flagship": "All In", "flagship_month": 8
+	},
+	{
+		"name": "New Japan Pro-Wrestling", "abbreviation": "NJPW", "tier": "National", "style": "Technical",
+		"accent_color": "#d32f2f", "home_region": "Japan", "roster_size": 60,
+		"description": "Japan's biggest promotion and the home of strong style: stiff, athletic main events, a famous junior heavyweight division and the Tokyo Dome every January 4th.",
+		"reputation": {"fans": 78, "tv": 70, "venues": 75},
+		"titles": [
+			{"name": "IWGP World Heavyweight Championship", "type": "Singles", "prestige": 95},
+			{"name": "IWGP Global Heavyweight Championship", "type": "Singles", "prestige": 80},
+			{"name": "IWGP Junior Heavyweight Championship", "type": "Lightweight", "prestige": 76},
+			{"name": "NEVER Openweight Championship", "type": "Singles", "prestige": 74},
+			{"name": "IWGP Tag Team Championship", "type": "Tag Team", "prestige": 70},
+			{"name": "IWGP Junior Heavyweight Tag Team Championship", "type": "Tag Team", "prestige": 60},
+			{"name": "NEVER Openweight 6-Man Tag Team Championship", "type": "Trios", "prestige": 55},
+			{"name": "IWGP Women's Championship", "type": "Singles", "division": "Women's", "prestige": 65}
+		],
+		"tv_shows": [
+			{"name": "World Pro Wrestling", "weekday": "Saturday", "network": "TV Asahi"}
+		],
+		"flagship": "Wrestle Kingdom", "flagship_month": 1
+	},
+	{
+		"name": "TNA Wrestling", "abbreviation": "TNA", "tier": "National", "style": "Balanced",
+		"accent_color": "#00a3e0", "home_region": "US South", "roster_size": 60,
+		"description": "Total Nonstop Action is back under its original name: the six-sided-ring heritage, the X Division and the Knockouts, now working closely with WWE.",
+		"reputation": {"fans": 58, "tv": 55, "venues": 52},
+		"titles": [
+			{"name": "TNA World Championship", "type": "Singles", "prestige": 88},
+			{"name": "TNA Knockouts World Championship", "type": "Singles", "division": "Women's", "prestige": 80},
+			{"name": "TNA X Division Championship", "type": "Lightweight", "prestige": 74},
+			{"name": "TNA International Championship", "type": "Singles", "prestige": 66},
+			{"name": "TNA World Tag Team Championship", "type": "Tag Team", "prestige": 66},
+			{"name": "TNA Knockouts World Tag Team Championship", "type": "Tag Team", "division": "Women's", "prestige": 55}
+		],
+		"tv_shows": [
+			{"name": "TNA iMPACT!", "weekday": "Thursday", "network": "AMC"}
+		],
+		"flagship": "Bound for Glory", "flagship_month": 10
+	},
+	{
+		"name": "Consejo Mundial de Lucha Libre", "abbreviation": "CMLL", "tier": "National", "style": "High-Flying",
+		"accent_color": "#1565c0", "home_region": "Mexico & Central America", "roster_size": 100,
+		"description": "The oldest wrestling promotion still running, founded in 1933. Arena Mexico every Friday night: trios, masks, weight classes and generations of luchadores.",
+		"reputation": {"fans": 70, "tv": 62, "venues": 72},
+		"titles": [
+			{"name": "CMLL World Heavyweight Championship", "type": "Singles", "prestige": 80},
+			{"name": "CMLL World Light Heavyweight Championship", "type": "Singles", "prestige": 72},
+			{"name": "CMLL World Middleweight Championship", "type": "Lightweight", "prestige": 72},
+			{"name": "CMLL World Welterweight Championship", "type": "Lightweight", "prestige": 65},
+			{"name": "CMLL World Women's Championship", "type": "Singles", "division": "Women's", "prestige": 70},
+			{"name": "CMLL World Trios Championship", "type": "Trios", "prestige": 64},
+			{"name": "CMLL World Tag Team Championship", "type": "Tag Team", "prestige": 62},
+			{"name": "Mexican National Heavyweight Championship", "type": "Singles", "prestige": 55}
+		],
+		"tv_shows": [
+			{"name": "Viernes Espectacular", "weekday": "Friday", "network": "YouTube"},
+			{"name": "Martes de Arena Mexico", "weekday": "Tuesday", "network": "YouTube"}
+		],
+		"flagship": "CMLL Anniversary Show", "flagship_month": 9
+	},
+	{
+		"name": "Lucha Libre AAA Worldwide", "abbreviation": "AAA", "tier": "National", "style": "High-Flying",
+		"accent_color": "#e91e63", "home_region": "Mexico & Central America", "roster_size": 80,
+		"description": "Mexico's flashier lucha libre company - spectacle, high flyers and Triplemania - owned by WWE since 2025.",
+		"reputation": {"fans": 68, "tv": 60, "venues": 65},
+		"titles": [
+			{"name": "AAA Mega Championship", "type": "Singles", "prestige": 88},
+			{"name": "AAA Reina de Reinas Championship", "type": "Singles", "division": "Women's", "prestige": 74},
+			{"name": "AAA Latin American Championship", "type": "Singles", "prestige": 72},
+			{"name": "AAA World Cruiserweight Championship", "type": "Lightweight", "prestige": 66},
+			{"name": "AAA World Tag Team Championship", "type": "Tag Team", "prestige": 62},
+			{"name": "AAA World Trios Championship", "type": "Trios", "prestige": 58},
+			{"name": "AAA World Mixed Tag Team Championship", "type": "Tag Team", "division": "Open", "prestige": 55}
+		],
+		"tv_shows": [
+			{"name": "AAA Lucha Libre", "weekday": "Saturday", "network": "YouTube"}
+		],
+		"flagship": "Triplemania", "flagship_month": 8
+	},
+	{
+		"name": "World Wonder Ring Stardom", "abbreviation": "STDM", "tier": "Regional", "style": "Balanced",
+		"accent_color": "#ff4fa3", "home_region": "Japan", "roster_size": 40, "women_only": true,
+		"description": "The world's leading women's promotion: a packed joshi roster, colourful factions and some of the best wrestling anywhere.",
+		"reputation": {"fans": 60, "tv": 45, "venues": 55},
+		"titles": [
+			{"name": "World of Stardom Championship", "type": "Singles", "division": "Women's", "prestige": 90},
+			{"name": "Wonder of Stardom Championship", "type": "Singles", "division": "Women's", "prestige": 80},
+			{"name": "Goddesses of Stardom Championship", "type": "Tag Team", "division": "Women's", "prestige": 66},
+			{"name": "High Speed Championship", "type": "Lightweight", "division": "Women's", "prestige": 62},
+			{"name": "Artist of Stardom Championship", "type": "Trios", "division": "Women's", "prestige": 60},
+			{"name": "Future of Stardom Championship", "type": "Singles", "division": "Women's", "prestige": 50}
+		],
+		"tv_shows": [
+			{"name": "Stardom Korakuen Series", "weekday": "Sunday", "network": "Stardom World"}
+		],
+		"flagship": "Dream Queendom", "flagship_month": 12
+	},
+	{
+		"name": "Ring of Honor", "abbreviation": "ROH", "tier": "Regional", "style": "Technical",
+		"accent_color": "#b71c1c", "home_region": "US South", "roster_size": 40,
+		"description": "Honor, pure wrestling and the Code of Honor. A storied indie-turned-brand, owned by Tony Khan alongside AEW.",
+		"reputation": {"fans": 45, "tv": 38, "venues": 42},
+		"titles": [
+			{"name": "ROH World Championship", "type": "Singles", "prestige": 82},
+			{"name": "ROH Women's World Championship", "type": "Singles", "division": "Women's", "prestige": 72},
+			{"name": "ROH World Television Championship", "type": "Singles", "prestige": 66},
+			{"name": "ROH Pure Championship", "type": "Singles", "prestige": 64},
+			{"name": "ROH World Tag Team Championship", "type": "Tag Team", "prestige": 62},
+			{"name": "ROH Women's Pure Championship", "type": "Singles", "division": "Women's", "prestige": 55},
+			{"name": "ROH World Six-Man Tag Team Championship", "type": "Trios", "prestige": 52}
+		],
+		"tv_shows": [
+			{"name": "ROH Wrestling", "weekday": "Thursday", "network": "Honor Club"}
+		],
+		"flagship": "Final Battle", "flagship_month": 12
+	},
+	{
+		"name": "Pro Wrestling NOAH", "abbreviation": "NOAH", "tier": "Regional", "style": "Power",
+		"accent_color": "#00a651", "home_region": "Japan", "roster_size": 42,
+		"description": "Founded by Mitsuharu Misawa: hard-hitting heavyweight wrestling and the GHC titles.",
+		"reputation": {"fans": 52, "tv": 45, "venues": 50},
+		"titles": [
+			{"name": "GHC Heavyweight Championship", "type": "Singles", "prestige": 85},
+			{"name": "GHC National Championship", "type": "Singles", "prestige": 68},
+			{"name": "GHC Junior Heavyweight Championship", "type": "Lightweight", "prestige": 66},
+			{"name": "GHC Tag Team Championship", "type": "Tag Team", "prestige": 64},
+			{"name": "GHC Junior Heavyweight Tag Team Championship", "type": "Tag Team", "prestige": 55}
+		],
+		"tv_shows": [
+			{"name": "NOAH Weekly", "weekday": "Sunday", "network": "Wrestle Universe"}
+		],
+		"flagship": "NOAH The New Year", "flagship_month": 1
+	},
+	{
+		"name": "All Japan Pro Wrestling", "abbreviation": "AJPW", "tier": "Regional", "style": "Power",
+		"accent_color": "#c62828", "home_region": "Japan", "roster_size": 34,
+		"description": "Giant Baba's company and the home of King's Road: the Triple Crown, the Champion Carnival and big-man heavyweight wrestling.",
+		"reputation": {"fans": 48, "tv": 42, "venues": 48},
+		"titles": [
+			{"name": "Triple Crown Heavyweight Championship", "type": "Singles", "prestige": 85},
+			{"name": "World Tag Team Championship", "type": "Tag Team", "prestige": 66},
+			{"name": "World Junior Heavyweight Championship", "type": "Lightweight", "prestige": 64},
+			{"name": "All Asia Tag Team Championship", "type": "Tag Team", "prestige": 52},
+			{"name": "Gaora TV Championship", "type": "Singles", "prestige": 50}
+		],
+		"tv_shows": [
+			{"name": "All Japan Pro Wrestling TV", "weekday": "Saturday", "network": "Gaora Sports"}
+		],
+		"flagship": "Champion Carnival", "flagship_month": 4
+	},
+	{
+		"name": "DDT Pro-Wrestling", "abbreviation": "DDT", "tier": "Regional", "style": "Sports Entertainment",
+		"accent_color": "#ff9800", "home_region": "Japan", "roster_size": 36,
+		"description": "Dramatic Dream Team: serious main events alongside some of wrestling's most inventive comedy, all on Wrestle Universe.",
+		"reputation": {"fans": 50, "tv": 45, "venues": 48},
+		"titles": [
+			{"name": "KO-D Openweight Championship", "type": "Singles", "prestige": 75},
+			{"name": "DDT Universal Championship", "type": "Singles", "prestige": 62},
+			{"name": "KO-D Tag Team Championship", "type": "Tag Team", "prestige": 58},
+			{"name": "KO-D 6-Man Tag Team Championship", "type": "Trios", "prestige": 50},
+			{"name": "DDT Extreme Championship", "type": "Hardcore", "prestige": 48},
+			{"name": "Ironman Heavymetalweight Championship", "type": "Singles", "division": "Open", "prestige": 30}
+		],
+		"tv_shows": [
+			{"name": "DDT TV Show!", "weekday": "Sunday", "network": "Wrestle Universe"}
+		],
+		"flagship": "Judgement", "flagship_month": 3
+	},
+	{
+		"name": "Dragon Gate", "abbreviation": "DG", "tier": "Regional", "style": "High-Flying",
+		"accent_color": "#f9a825", "home_region": "Japan", "roster_size": 34,
+		"description": "Born out of the Toryumon dojo: breakneck pace, high flyers and unit warfare, based in Kobe.",
+		"reputation": {"fans": 46, "tv": 40, "venues": 48},
+		"titles": [
+			{"name": "Open the Dream Gate Championship", "type": "Singles", "prestige": 80},
+			{"name": "Open the Brave Gate Championship", "type": "Lightweight", "prestige": 62},
+			{"name": "Open the Twin Gate Championship", "type": "Tag Team", "prestige": 60},
+			{"name": "Open the Triangle Gate Championship", "type": "Trios", "prestige": 58}
+		],
+		"tv_shows": [
+			{"name": "Dragon Gate TV", "weekday": "Wednesday", "network": "Gaora Sports"}
+		],
+		"flagship": "Kobe World", "flagship_month": 7
+	},
+	{
+		"name": "Game Changer Wrestling", "abbreviation": "GCW", "tier": "Regional", "style": "Hardcore",
+		"accent_color": "#9e9e9e", "home_region": "US East Coast", "roster_size": 32,
+		"description": "The punk-rock indie of the 2020s: deathmatches, dream matches and Spring Break during WrestleMania weekend.",
+		"reputation": {"fans": 40, "tv": 20, "venues": 38},
+		"titles": [
+			{"name": "GCW World Championship", "type": "Singles", "prestige": 62},
+			{"name": "GCW Ultraviolent Championship", "type": "Hardcore", "prestige": 55},
+			{"name": "GCW Tag Team Championship", "type": "Tag Team", "prestige": 50}
+		],
+		"tv_shows": [
+			{"name": "GCW Live", "weekday": "Saturday", "network": "TrillerTV"}
+		],
+		"flagship": "Spring Break", "flagship_month": 4
+	},
+	{
+		"name": "Major League Wrestling", "abbreviation": "MLW", "tier": "Regional", "style": "Power",
+		"accent_color": "#ff5722", "home_region": "US East Coast", "roster_size": 32,
+		"description": "Court Bauer's sports-style promotion: weight classes, a global talent pool and the weekly Fusion show.",
+		"reputation": {"fans": 38, "tv": 35, "venues": 34},
+		"titles": [
+			{"name": "MLW World Heavyweight Championship", "type": "Singles", "prestige": 66},
+			{"name": "MLW National Openweight Championship", "type": "Singles", "prestige": 55},
+			{"name": "MLW World Middleweight Championship", "type": "Lightweight", "prestige": 52},
+			{"name": "MLW World Women's Featherweight Championship", "type": "Singles", "division": "Women's", "prestige": 52},
+			{"name": "MLW World Tag Team Championship", "type": "Tag Team", "prestige": 48}
+		],
+		"tv_shows": [
+			{"name": "MLW Fusion", "weekday": "Thursday", "network": "beIN Sports"}
+		],
+		"flagship": "Battle Riot", "flagship_month": 6
+	},
+	{
+		"name": "National Wrestling Alliance", "abbreviation": "NWA", "tier": "Regional", "style": "Technical",
+		"accent_color": "#bfa14a", "home_region": "US South", "roster_size": 32,
+		"description": "Ten pounds of gold and over 75 years of history - the lineage behind Flair, Harley Race and Lou Thesz, revived as a promotion of its own.",
+		"reputation": {"fans": 36, "tv": 30, "venues": 32},
+		"titles": [
+			{"name": "NWA Worlds Heavyweight Championship", "type": "Singles", "prestige": 70},
+			{"name": "NWA World Women's Championship", "type": "Singles", "division": "Women's", "prestige": 58},
+			{"name": "NWA National Championship", "type": "Singles", "prestige": 52},
+			{"name": "NWA World Television Championship", "type": "Singles", "prestige": 48},
+			{"name": "NWA World Tag Team Championship", "type": "Tag Team", "prestige": 48}
+		],
+		"tv_shows": [
+			{"name": "NWA Powerrr", "weekday": "Tuesday", "network": "The Roku Channel"}
+		],
+		"flagship": "NWA Anniversary Show", "flagship_month": 8
+	},
+	{
+		"name": "Revolution Pro Wrestling", "abbreviation": "REVPRO", "tier": "Regional", "style": "Technical",
+		"accent_color": "#e53935", "home_region": "UK & Ireland", "roster_size": 30,
+		"description": "Britain's leading promotion for pure, hard-hitting wrestling, with close ties to New Japan. York Hall is its spiritual home.",
+		"reputation": {"fans": 40, "tv": 25, "venues": 40},
+		"titles": [
+			{"name": "Undisputed British Heavyweight Championship", "type": "Singles", "prestige": 62},
+			{"name": "Undisputed British Women's Championship", "type": "Singles", "division": "Women's", "prestige": 52},
+			{"name": "Undisputed British Cruiserweight Championship", "type": "Lightweight", "prestige": 50},
+			{"name": "Undisputed British Tag Team Championship", "type": "Tag Team", "prestige": 46}
+		],
+		"tv_shows": [
+			{"name": "RevPro Live at the Cockpit", "weekday": "Sunday", "network": "TrillerTV"}
+		],
+		"flagship": "High Stakes", "flagship_month": 1
+	},
+	{
+		"name": "PROGRESS Wrestling", "abbreviation": "PROG", "tier": "Regional", "style": "Balanced",
+		"accent_color": "#ffd600", "home_region": "UK & Ireland", "roster_size": 30,
+		"description": "London's punk-rock wrestling show: numbered Chapters, a raucous crowd and a Super Strong Style 16 tournament every year.",
+		"reputation": {"fans": 38, "tv": 22, "venues": 38},
+		"titles": [
+			{"name": "PROGRESS World Championship", "type": "Singles", "prestige": 58},
+			{"name": "PROGRESS Women's Championship", "type": "Singles", "division": "Women's", "prestige": 50},
+			{"name": "PROGRESS Atlas Championship", "type": "Singles", "prestige": 45},
+			{"name": "PROGRESS Tag Team Championship", "type": "Tag Team", "prestige": 45}
+		],
+		"tv_shows": [
+			{"name": "PROGRESS Chapter", "weekday": "Sunday", "network": "TrillerTV"}
+		],
+		"flagship": "Super Strong Style 16", "flagship_month": 5
+	},
+	{
+		"name": "Westside Xtreme Wrestling", "abbreviation": "WXW", "tier": "Regional", "style": "Technical",
+		"accent_color": "#43a047", "home_region": "Continental Europe", "roster_size": 30,
+		"description": "Germany's biggest promotion, home of the 16 Carat Gold tournament and a training ground for European talent.",
+		"reputation": {"fans": 32, "tv": 20, "venues": 34},
+		"titles": [
+			{"name": "wXw Unified World Wrestling Championship", "type": "Singles", "prestige": 56},
+			{"name": "wXw Women's Championship", "type": "Singles", "division": "Women's", "prestige": 46},
+			{"name": "wXw Shotgun Championship", "type": "Singles", "prestige": 44},
+			{"name": "wXw World Tag Team Championship", "type": "Tag Team", "prestige": 42}
+		],
+		"tv_shows": [
+			{"name": "wXw Shotgun", "weekday": "Friday", "network": "YouTube"}
+		],
+		"flagship": "16 Carat Gold", "flagship_month": 3
+	},
+	{
+		"name": "Insane Championship Wrestling", "abbreviation": "ICW", "tier": "Independent", "style": "Hardcore",
+		"accent_color": "#ff1744", "home_region": "UK & Ireland", "roster_size": 22,
+		"description": "Glasgow's loud, rude, adults-only wrestling: Fear & Loathing at the Hydro was once the biggest British show in decades.",
+		"reputation": {"fans": 30, "tv": 18, "venues": 32},
+		"titles": [
+			{"name": "ICW World Heavyweight Championship", "type": "Singles", "prestige": 54},
+			{"name": "ICW Women's Championship", "type": "Singles", "division": "Women's", "prestige": 44},
+			{"name": "ICW Zero-G Championship", "type": "Lightweight", "prestige": 42},
+			{"name": "ICW Tag Team Championship", "type": "Tag Team", "prestige": 40}
+		],
+		"tv_shows": [
+			{"name": "ICW Fight Club", "weekday": "Wednesday", "network": "YouTube"}
+		],
+		"flagship": "Fear & Loathing", "flagship_month": 11
+	},
+	{
+		"name": "Big Japan Pro Wrestling", "abbreviation": "BJW", "tier": "Independent", "style": "Hardcore",
+		"accent_color": "#7b1fa2", "home_region": "Japan", "roster_size": 22,
+		"description": "Fluorescent light tubes, barbed wire and the Strong division: Japan's home of the deathmatch.",
+		"reputation": {"fans": 34, "tv": 25, "venues": 34},
+		"titles": [
+			{"name": "BJW Deathmatch Heavyweight Championship", "type": "Hardcore", "prestige": 58},
+			{"name": "BJW World Strong Heavyweight Championship", "type": "Singles", "prestige": 54},
+			{"name": "BJW Tag Team Championship", "type": "Tag Team", "prestige": 44},
+			{"name": "Yokohama Shopping Street 6-Man Tag Team Championship", "type": "Trios", "prestige": 36}
+		],
+		"tv_shows": [
+			{"name": "BJW on Samurai TV", "weekday": "Monday", "network": "Samurai TV"}
+		],
+		"flagship": "Ryogokutan", "flagship_month": 7
+	}
+]

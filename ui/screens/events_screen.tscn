@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c0c2kvqghpdql"]
+
+[ext_resource type="Script" uid="uid://b3cw3ldskc8dy" path="res://ui/screens/events_screen.gd" id="1_egocx"]
+
+[node name="EventsScreen" type="Control" unique_id=191986312]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_egocx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1364204343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreateButton" type="Button" parent="VBoxContainer" unique_id=838538549]
+layout_mode = 2
+text = "Schedule New Show"
+
+[node name="Tree" type="Tree" parent="VBoxContainer" unique_id=1656050330]
+layout_mode = 2
+size_flags_vertical = 3

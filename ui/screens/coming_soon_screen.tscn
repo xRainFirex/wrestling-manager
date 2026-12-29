@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c1863og5kmu7j"]
+
+[ext_resource type="Script" uid="uid://cbknj0yfclvyx" path="res://ui/screens/coming_soon_screen.gd" id="1_xpnc6"]
+
+[node name="ComingSoonScreen" type="Control" unique_id=685532040]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xpnc6")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2052976692]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="VBoxContainer" parent="CenterContainer" unique_id=1093857211]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SectionLabel" type="Label" parent="CenterContainer/Card" unique_id=1821365651]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AccentBar" type="ColorRect" parent="CenterContainer/Card" unique_id=774120931]
+custom_minimum_size = Vector2(120, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SubLabel" type="Label" parent="CenterContainer/Card" unique_id=1440390057]
+layout_mode = 2
+horizontal_alignment = 1

@@ -1,0 +1,87 @@
+{
+	"_comment": "Finisher and signature move names by move type (WrestlingMove.MOVE_TYPES: Impact, Ground, Submission, Corner, Top Rope, Top Rope Standing). A generated wrestler's moves take the type they are listed under. A mod's copy replaces this file.",
+	"finishers": {
+		"Impact": [
+			"The Reckoning", "Steel Driver", "Crown Breaker", "Midnight Special", "The Verdict", "Blackout", "The Equalizer", "Last Rites",
+			"Final Curtain", "Hail Mary", "Gravity Well", "Lights Out", "The Guillotine Drop", "Skull Splitter", "Jackhammer Slam",
+			"Thunder Driver", "Demolition Bomb", "Rolling Thunder", "Doom Driver", "End of Days", "The Big Finish", "Sky High Powerbomb",
+			"Tombstone Driver", "Spinning Piledriver", "Burning Driver", "Canadian Destroyer", "Pumphandle Slam", "Sit-Out Powerbomb",
+			"Cutter", "Jawline Cutter", "Kneeling Stunner", "Double Underhook Drop", "Side Slam Finale", "Fisherman Buster", "Tiger Driver",
+			"Package Piledriver", "Spear", "Running Knee", "Discus Lariat", "Superkick", "Ripcord Lariat", "Brainbuster", "Death Valley Driver",
+			"Fireman's Knee", "Head Stomp", "Twisting Neckbreaker", "Implant DDT", "Double-Arm DDT", "Inverted Piledriver", "Gutwrench Bomb"
+		],
+		"Ground": [
+			"Last Call", "Grounded Elbow", "The Hammerlock Hold-Down", "Curtain Call Stomp", "Knee Drop of Doom", "Grounded Headbutt",
+			"Stomp of Justice", "Coffin Drop", "The Anchor", "Dead Weight Pin", "Sleeper Finish", "Crossface Pin", "Bridging Cradle",
+			"Small Package Special", "Jackknife Cover", "Oklahoma Roll", "Victory Roll", "Rolling Cradle", "Stretch Muffler",
+			"Ground and Pound"
+		],
+		"Submission": [
+			"Crown Breaker", "The Vice", "Serpent Vise", "Rolling Crossface", "Sharpshooter", "Figure Four Leglock", "Ankle Lock",
+			"Cloverleaf", "Crossface Chickenwing", "Dragon Sleeper", "Rear Naked Choke", "Triangle Choke", "Kimura Lock", "Armbar",
+			"Bow and Arrow", "Stretch Plum", "Mandible Clutch", "Heel Hook", "Texas Cloverleaf", "Boston Crab", "Camel Clutch",
+			"Octopus Hold", "Headlock Chancery", "Crossface Lock", "Gogoplata", "Tarantula", "Iron Claw", "Cobra Clutch", "Scorpion Deathlock",
+			"Bridging Leg Lock", "Elevated Crab", "Straitjacket", "Deathgrip", "The Tap Out", "Surrender Hold"
+		],
+		"Corner": [
+			"Coast to Coast", "Cannonball Crash", "Corner Dropkick", "Running Corner Knee", "Tree of Woe Stomp", "Turnbuckle Powerbomb",
+			"Avalanche Driver", "Corner Spear", "Superplex", "Avalanche Brainbuster", "Frankensteiner", "Top Rope Hurricanrana",
+			"Corner Clothesline Barrage", "Buckle Bomb", "Stinger Splash", "Bronco Buster", "Running Shooting Star Knees",
+			"Corner Coffin Splash", "Tower of London", "Spanish Fly"
+		],
+		"Top Rope": [
+			"Falcon's Descent", "Shooting Star Press", "Phoenix Splash", "450 Splash", "Frog Splash", "Diving Headbutt", "Swanton Bomb",
+			"Moonsault", "Corkscrew Moonsault", "Shooting Star Knee", "Diving Elbow Drop", "Diving Leg Drop", "Top Rope Senton",
+			"Firebird Splash", "Imploding 450", "Corkscrew 630", "Top Rope Footstomp", "Picture-Perfect Splash", "Diving Double Stomp", "Missile Dropkick",
+			"Flying Crossbody", "Blockbuster", "Diving Cutter", "Top Rope Leg Drop", "Diving Knee Drop", "Skywalker Splash",
+			"Heaven's Gate", "Starfall", "Angel's Wings", "Icarus Dive"
+		],
+		"Top Rope Standing": [
+			"Standing Shooting Star", "Standing Moonsault", "Standing 450", "Standing Corkscrew", "Standing Senton", "Springboard Cutter",
+			"Springboard Moonsault", "Springboard 450", "Springboard Clothesline", "Springboard Stunner", "Handspring Cutter",
+			"Rope-Walk Elbow", "Ropewalk Moonsault", "Rebound Moonsault", "Rope-Rebound Moonsault", "Tornado Stunner", "Slingshot Spear", "Slingshot DDT",
+			"Slingshot Cutter", "Springboard Spanish Fly"
+		]
+	},
+	"signatures": {
+		"Impact": [
+			"Spinning Backfist", "Powerslam", "Discus Clothesline", "German Suplex", "Superkick", "Chokeslam", "Spear", "Enziguri",
+			"Brainbuster", "Tornado DDT", "Lariat", "Short-Arm Lariat", "Pop-Up Powerbomb", "Spinebuster", "Uranage", "Sidewalk Slam",
+			"Samoan Drop", "Belly-to-Belly Suplex", "Exploder Suplex", "Dragon Suplex", "Tiger Suplex", "Northern Lights Suplex",
+			"Snap Suplex", "Vertical Suplex", "Fallaway Slam", "Backbreaker", "Gutbuster", "Neckbreaker", "Jawbreaker", "Headbutt",
+			"Big Boot", "Running Knee Strike", "Pele Kick", "Rolling Elbow", "Spinning Heel Kick", "Leg Lariat", "Shoulder Tackle",
+			"Hip Toss", "Arm Drag", "Headlock Takeover", "Dropkick", "Bicycle Kick", "Knee Lift", "Forearm Smash", "Chop Block",
+			"DDT", "Swinging Neckbreaker", "Blue Thunder Bomb", "Michinoku Driver", "Olympic Slam"
+		],
+		"Ground": [
+			"Elbow Drop", "Leg Drop", "Knee Drop", "Stomp", "Senton", "Splash", "Standing Moonsault", "Mounted Punches", "Ground Elbows",
+			"Soccer Kick", "Running Senton", "Headlock", "Front Facelock", "Hammerlock", "Wristlock", "Leg Spread", "Rolling Cradle",
+			"Inside Cradle", "Sunset Flip", "Crucifix Pin", "La Magistral", "Sit-Down Splash", "Fist Drop", "Double Stomp",
+			"Grounded Knee Strikes"
+		],
+		"Submission": [
+			"Sleeper Hold", "Figure Four", "Abdominal Stretch", "Bear Hug", "Chinlock", "Surfboard Stretch", "Half Crab", "Single-Leg Crab",
+			"STF", "STS", "Crossface", "Fujiwara Armbar", "Cross Armbreaker", "Keylock", "Guillotine Choke", "Arm Triangle",
+			"Kneebar", "Leg Lock", "Indian Deathlock", "Romero Special", "Torture Rack", "Stretch Muffler", "Abdominal Claw",
+			"Head Scissors", "Body Scissors"
+		],
+		"Corner": [
+			"Corner Splash", "Running Corner Clothesline", "Corner Forearm", "Corner Chops", "Monkey Flip", "Corner Hip Attack",
+			"Turnbuckle Smash", "Ten Punches", "Mounted Turnbuckle Punches", "Corner Knee Lift", "Tree of Woe", "Snake Eyes",
+			"Stun Gun", "Hot Shot", "Corner Headbutt", "Running Corner Dropkick", "Avalanche", "Corner Bulldog", "Exploder into the Corner",
+			"Corner Suplex"
+		],
+		"Top Rope": [
+			"Diving Elbow Drop", "Diving Crossbody", "Missile Dropkick", "Flying Clothesline", "Top Rope Axe Handle", "Diving Headbutt",
+			"Moonsault", "Senton Bomb", "Frog Splash", "Diving Knee", "Top Rope Bulldog", "Tornado DDT from the Top", "Superplex",
+			"Diving Hurricanrana", "Flying Forearm", "Diving Stomp", "Top Rope Splash", "Diving Spear", "Top Rope Crossbody",
+			"Double Axe Handle"
+		],
+		"Top Rope Standing": [
+			"Springboard Moonsault", "Suicide Dive", "Tope Con Hilo", "Plancha", "Springboard Dropkick", "Springboard Crossbody",
+			"Apron Moonsault", "Triangle Moonsault", "Rope-Hung DDT", "Slingshot Splash", "Slingshot Senton", "Springboard Arm Drag",
+			"Handspring Back Elbow", "Rebound Lariat", "Rebound German", "Ropewalk Arm Drag", "Over-the-Rope Senton", "Tope Suicida",
+			"Springboard Hurricanrana", "Slingshot Sunset Flip"
+		]
+	}
+}
