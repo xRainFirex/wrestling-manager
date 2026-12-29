@@ -4,7 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A wrestling promotion management sim (EWR/TEW-style simulation, Football Manager-style UI) in **Godot 4.7, GDScript only**. Not a git repo. The user is a Godot beginner: name the Godot concept (signal, autoload, `PopupPanel`...) when it first comes up.
+A wrestling promotion management sim (EWR/TEW-style simulation, Football Manager-style UI) in **Godot 4.7, GDScript only**. A git repo since 2026-12-29 (private,
+`xrainfirex/wrestling-manager`): suggest a commit before and after each phase. `README.md` is its front page. The user is a Godot beginner: name the Godot concept (signal, autoload, `PopupPanel`...) when it first comes up.
 
 **Core rule (don't relitigate):** match winners are chosen by the booker, never rolled. The sim judges *how good* a match was given the booked result (`MatchEngine.book(match_data, opts)`).
 

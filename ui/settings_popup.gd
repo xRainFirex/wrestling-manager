@@ -55,7 +55,7 @@ func open() -> void:
 	body.add_child(header)
 	# Folder tabs (UITheme.folder_tabs) joined to one panel. The tab's cards sit in a fixed-height scroll area inside it, so a tab with more in
 	# it (Gameplay & Booking) scrolls instead of resizing the window.
-	var folder: Dictionary = UITheme.folder_tabs(TABS, _tab, _on_tab_chosen)
+	var folder: Dictionary = UITheme.folder_tabs(TABS, _tab, _on_tab_chosen, false)
 	body.add_child(folder["root"])
 	var tab_scroll := ScrollContainer.new()
 	tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

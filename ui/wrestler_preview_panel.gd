@@ -34,7 +34,7 @@ func _ready() -> void:
 	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_FILL
-	var folder: Dictionary = UITheme.folder_tabs(TABS, current_tab, _on_tab_chosen)
+	var folder: Dictionary = UITheme.folder_tabs(TABS, current_tab, _on_tab_chosen, false)
 	add_child(folder["root"])
 	_body = folder["body"]
 	_body.add_theme_constant_override("separation", 10)

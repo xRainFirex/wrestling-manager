@@ -24,7 +24,7 @@ const NAV_GROUPS: Array[Dictionary] = [
 	]},
 	{"title": "Personnel", "items": [
 		{"name": "Roster", "scene": "res://ui/screens/roster_screen.tscn"},
-		# (One item for both since the folder-tabs change: the screen has Tag Teams and Stables tabs - see factions_screen.gd.)
+		# (One item for both: the screen has a tab for each kind of group - see factions_screen.gd.)
 		{"name": "Tag Teams & Stables", "scene": "res://ui/screens/tag_teams_screen.tscn"},
 		{"name": "Brands", "scene": "res://ui/screens/brands_screen.tscn"},
 		{"name": "Locker Room", "scene": "res://ui/screens/locker_room_screen.tscn"},

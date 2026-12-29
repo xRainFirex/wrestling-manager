@@ -181,11 +181,21 @@ to build next, roughly by value:
   business and big investments - an arena and a streaming service - as late-game uses for cash; since run through the third three-year
   stress test, below, which found a Global promotion piling up cash - $6M -> $109M in three years; since retuned, see it.)
 
-## Recent phases (87-118): what they left open
+## Recent phases (87-119): what they left open
 
 (Older phase history - phases 1-86, the numbered rounds, the post-phase-55 debt sweep, the balance passes, the fan segments and the two
 three-year stress tests - is in ROADMAP_ARCHIVE.md, with their "Not built" notes; phases 72-86 moved there on 2026-09-27. Phase 95's
 prompt called it phase 90, which was taken. Phase 98's prompt called it phase 97, which was taken.)
+
+- Phase 119 (2026-12-29, save v38 unchanged) is built: **layout fixes, a real world map and a GitHub page**. From the user's screenshots:
+  the Investments tab no longer pushes Finances off screen (nor long TV lists on rival profiles and the event page, nor a long group name in
+  the Match Builder); the Market map has real coastlines and country borders; Roster table headers don't start tall and shrink; every page's
+  tabs sit at one height (Events' Archive was higher); Tag Teams & Stables has tabs. Checked with a throwaway scene in a real window
+  (Godot 4.7.2, Linux, stand-in fonts) on MWE, ACW and UWA: every nav screen and tab, plus wrestler, title, rival, event, Match Builder and
+  Segment Builder pages - right edge inside the page, header height the same before and after a repaint, one strip height, all 14
+  territories found under the mouse; about 190 delegated days of ACW - 0 failures. The original code failed the same check on Investments
+  and on Roster's Contracts and Career.
+  - Not built: the map can't be zoomed, and has no Great Lakes; popups weren't checked for width; not looked at on Windows with its own fonts.
 
 - **Delegated Show Schedule** (2026-10-12, save v38 unchanged - more keys in a defaulted export). A twelfth job on the Delegation tab
   (Head Booker or Writer): "Weekly show" - Only without TV (default: a weekly House Show while there's no weekly TV show) / Always /

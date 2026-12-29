@@ -832,6 +832,12 @@ static func stat_tile(caption_text: String, value_text: String, color: Color = T
 	return column
 
 
+## (Phase 119) A kv value longer than this wraps instead of staying on one line: a rival's three TV deals, or the shows yours is up against,
+## came to 1,300-1,600 px, which made their card - and so the whole page - wider than the screen.
+const KV_WRAP_LENGTH: int = 60
+const KV_WRAP_MIN_WIDTH: float = 360.0
+
+
 ## "Label:  value" on one line - dim label, normal value.
 static func kv(label_text: String, value_text: String, value_color: Color = TEXT) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -839,6 +845,12 @@ static func kv(label_text: String, value_text: String, value_color: Color = TEXT
 	row.add_child(label(label_text + ":", "Dim"))
 	var value_label := label(value_text)
 	value_label.add_theme_color_override("font_color", value_color)
+	if value_text.length() > KV_WRAP_LENGTH:
+		value_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		value_label.custom_minimum_size.x = KV_WRAP_MIN_WIDTH
+		value_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		(row.get_child(0) as Control).size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(value_label)
 	return row
 
@@ -981,7 +993,8 @@ static func tab_bar(names: Array, selected: String, on_change: Callable) -> HBox
 ## VBoxContainer (fill it), "strip": HBoxContainer (the tabs)}.
 ## "trailing" in the result is an HBoxContainer at the right end of the strip (after a spacer) for a page's badges and action buttons, which
 ## then sit on the tab line instead of taking a row of their own.
-static func folder_tabs(names: Array, selected: String, on_change: Callable) -> Dictionary:
+## `page_strip` false is for a small folder inside a popup or a side panel, whose strip needs no room for a page's buttons (folder_strip_height).
+static func folder_tabs(names: Array, selected: String, on_change: Callable, page_strip: bool = true) -> Dictionary:
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 0)
 	fill(root)
@@ -994,6 +1007,8 @@ static func folder_tabs(names: Array, selected: String, on_change: Callable) -> 
 	strip_panel.add_theme_stylebox_override("panel", strip_line)
 	var strip := HBoxContainer.new()
 	strip.add_theme_constant_override("separation", 4)
+	if page_strip:
+		strip.custom_minimum_size.y = folder_strip_height()
 	strip_panel.add_child(strip)
 	root.add_child(strip_panel)
 	var group := ButtonGroup.new()
@@ -1062,6 +1077,13 @@ static func folder_tabs(names: Array, selected: String, on_change: Callable) -> 
 
 ## Gap between a folder's action buttons and the panel's top edge.
 const FOLDER_ACTION_GAP: int = 10
+
+
+## (Phase 119) Every page's tab strip is this tall, buttons or not: room for an action button (gold or plain, whichever font is taller, with
+## its 10 px of padding above and below) and the gap under it. A strip used to be only as tall as what was in it, so a tab without the page's button (Events'
+## Archive), and every page with none, sat a few pixels higher than the rest. Measured from the font, as that differs by computer.
+static func folder_strip_height() -> float:
+	return ceilf(maxf(heading_font().get_height(SIZE_H3), body_font().get_height(SIZE_BODY))) + 20.0 + FOLDER_ACTION_GAP
 
 
 ## A FILTER TAB: a right-aligned folder tab holding a caption and a drop-down (or any small control), joined to the panel like a selected
