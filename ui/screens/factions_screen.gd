@@ -1,50 +1,48 @@
 extends Control
 
-## Personnel -> Tag Teams & Stables: every group - tag teams, trios and stables - in ONE list (phase 93: the old "Tag Teams" / "Stables"
-## folder tabs are gone), with a Show filter (All, Tag Teams, Trios, Stables) and one "Form a Team" button at the right of the top strip
-## (the Group Builder page, whose Kind drop-down covers all three - it starts on the filter's kind). Summary tiles over the list follow
-## the filter; click a row to open the group. Data comes from GameState.factions via the Factions logic class; the page is rebuilt from
-## scratch by _build_screen().
+## Personnel -> Tag Teams & Stables: every group - tag teams, trios and stables. (Phase 119) Folder tabs like the other screens' - All, Tag
+## Teams, Trios, Stables - in place of phase 93's Show drop-down, with one "Form a Team" button at the right end of the tab strip (the Group
+## Builder page, whose Kind drop-down covers all three - it starts on the tab's kind). Summary tiles over the table follow the tab; the table
+## fills the rest of the panel and scrolls itself; click a row to open the group. Data comes from GameState.factions via the Factions logic
+## class; the page is rebuilt from scratch by _build_screen().
 ##
 ## Both scenes use this script: tag_teams_screen.tscn (the menu item) and stables_screen.tscn (kept so an older link - an Inbox message
-## about a stable breaking up - still works). The scene's `mode` ("teams" | "stables") only picks the filter it opens on; the filter is
+## about a stable breaking up - still works). The scene's `mode` ("teams" | "stables") only picks the tab it opens on; the tab is
 ## remembered under TAB_KEY for both.
 
 @export var mode: String = "teams"
 
-const FILTERS: Array[String] = ["All", "Tag Teams", "Trios", "Stables"]
-## The kinds each filter shows (and the kind Form a Team starts on).
-const FILTER_KINDS: Dictionary = {"All": ["Tag Team", "Trio", "Stable"], "Tag Teams": ["Tag Team"], "Trios": ["Trio"], "Stables": ["Stable"]}
+const TABS: Array[String] = ["All", "Tag Teams", "Trios", "Stables"]
+## The kinds each tab shows (and the kind Form a Team starts on).
+const TAB_KINDS: Dictionary = {"All": ["Tag Team", "Trio", "Stable"], "Tag Teams": ["Tag Team"], "Trios": ["Trio"], "Stables": ["Stable"]}
 const ALL_KINDS: Array[String] = ["Tag Team", "Trio", "Stable"]
-## Both scenes remember the filter under the menu item's scene.
+## Both scenes remember the tab under the menu item's scene.
 const TAB_KEY: String = "res://ui/screens/tag_teams_screen.tscn"
 const COLUMNS: Array[String] = ["Group", "Type", "Members", "Chemistry", "Record", "Popularity", "Manager", "Time with Company", "Titles"]
 const WIDTHS: Array[int] = [280, 110, 440, 140, 120, 150, 220, 190, 220]
 
 @onready var page: VBoxContainer = $Page
-var content: VBoxContainer = null    # the scrolling column (rebuilt with the page)
-var _filter: String = FILTERS[0]
+var _tab: String = TABS[0]
 
 
 func _ready() -> void:
 	# Opened as the Stables scene (a link): show the stables.
 	if mode == "stables":
 		UIManager.set_tab(TAB_KEY, "Stables")
-	_filter = UIManager.get_tab(TAB_KEY, FILTERS[0])
-	# (A filter remembered from before phase 93 was "Tag Teams" or "Stables" - both still filters.)
-	if not FILTERS.has(_filter):
-		_filter = FILTERS[0]
+	_tab = UIManager.get_tab(TAB_KEY, TABS[0])
+	if not TABS.has(_tab):
+		_tab = TABS[0]
 	_build_screen()
 
 
-func _set_filter(filter_name: String) -> void:
-	_filter = filter_name
-	UIManager.set_tab(TAB_KEY, filter_name)
+func _on_tab_chosen(tab_name: String) -> void:
+	_tab = tab_name
+	UIManager.set_tab(TAB_KEY, tab_name)
 	_build_screen()
 
 
 func _kinds() -> Array:
-	return FILTER_KINDS[_filter]
+	return TAB_KINDS[_tab]
 
 
 func _build_screen() -> void:
@@ -52,32 +50,23 @@ func _build_screen() -> void:
 	var subtitle: String = ""
 	if GameState.promotion != null:
 		subtitle = "%s  -  %s  -  %s" % [UITheme.plural(Factions.get_of_kinds(["Tag Team"]).size(), "tag team"), UITheme.plural(Factions.get_of_kinds(["Trio"]).size(), "trio"), UITheme.plural(Factions.get_of_kinds(["Stable"]).size(), "stable")]
-	var frame: Dictionary = UITheme.rebuild_frame(page, "Tag Teams & Stables", subtitle, [], "", Callable())
-	content = UITheme.scroll_body(frame["body"])
-	content.add_theme_constant_override("separation", 24)
+	var frame: Dictionary = UITheme.rebuild_frame(page, "Tag Teams & Stables", subtitle, TABS, _tab, _on_tab_chosen)
+	var body: VBoxContainer = frame["body"]
 
 	if GameState.promotion == null:
-		content.add_child(UITheme.label("No game in progress.", "Dim"))
+		body.add_child(UITheme.label("No game in progress.", "Dim"))
 		return
 
-	# The Show filter and the one Form a Team button, at the right of the top strip.
+	# The one Form a Team button, at the right end of the tab strip.
 	var actions: HBoxContainer = frame["actions"]
-	actions.add_child(UITheme.caption("Show"))
-	var filter := OptionButton.new()
-	filter.focus_mode = Control.FOCUS_NONE
-	for filter_name in FILTERS:
-		filter.add_item(filter_name)
-	filter.select(FILTERS.find(_filter))
-	filter.item_selected.connect(func(index: int): _set_filter(FILTERS[index]))
-	actions.add_child(filter)
 	var new_button := Button.new()
 	new_button.text = "Form a Team"
 	new_button.tooltip_text = "A tag team, a trio or a stable"
 	UITheme.make_primary(new_button)
 	new_button.pressed.connect(_open_create)
 	actions.add_child(new_button)
-	content.add_child(_build_summary_tiles())
-	content.add_child(_build_list_card())
+	body.add_child(_build_summary_tiles())
+	_build_list(body)
 
 
 func _build_summary_tiles() -> Control:
@@ -97,7 +86,7 @@ func _build_summary_tiles() -> Control:
 	var average_chemistry: int = int(round(float(chemistry_total) / groups.size())) if not groups.is_empty() else 0
 
 	var tiles: Array = [
-		["Groups" if _filter == "All" else _filter, str(groups.size()), UITheme.PURPLE],
+		["Groups" if _tab == "All" else _tab, str(groups.size()), UITheme.PURPLE],
 		["Wrestlers in them", "%d / %d" % [members.size(), GameState.roster.size()], UITheme.BLUE],
 		["Average chemistry", Factions.get_chemistry_label(average_chemistry) if not groups.is_empty() else "-", UITheme.tier_color(Factions.get_chemistry_index(average_chemistry)) if not groups.is_empty() else UITheme.TEXT_MUTED],
 		["Managed", str(managed), UITheme.TEAL],
@@ -113,10 +102,8 @@ func _build_summary_tiles() -> Control:
 	return row
 
 
-func _build_list_card() -> Control:
-	var card: PanelContainer = UITheme.titled_card("Groups" if _filter == "All" else _filter)
-	var body: VBoxContainer = UITheme.card_body(card)
-
+## The table of the tab's groups, filling what is left of `body` (or a line on what a group is for, if there are none).
+func _build_list(body: VBoxContainer) -> void:
 	var groups: Array[Faction] = Factions.get_of_kinds(_kinds())
 	if groups.is_empty():
 		var hint_text: String = {
@@ -124,11 +111,11 @@ func _build_list_card() -> Control:
 			"Tag Teams": "You have no tag teams. Form one: teams that work together build chemistry and get better matches, and can hold tag titles.",
 			"Trios": "You have no trios. Form one for six-man matches and Trios titles.",
 			"Stables": "You have no stables. Form one to give a group of wrestlers an identity - a full stable on a show sells more tickets.",
-		}[_filter]
+		}[_tab]
 		var hint := UITheme.label(hint_text, "Dim")
 		hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 		body.add_child(hint)
-		return card
+		return
 
 	var tree := Tree.new()
 	tree.columns = COLUMNS.size()
@@ -140,8 +127,7 @@ func _build_list_card() -> Control:
 		tree.set_column_custom_minimum_width(i, WIDTHS[i])
 		tree.set_column_expand(i, false)
 	tree.set_column_expand(COLUMNS.size() - 1, true)
-	tree.custom_minimum_size = Vector2(0, 76 + groups.size() * 52)
-	tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UITheme.fill_tree(tree)
 
 	var root: TreeItem = tree.create_item()
 	for i in range(groups.size()):
@@ -183,7 +169,6 @@ func _build_list_card() -> Control:
 
 	tree.item_selected.connect(_on_row_selected.bind(tree))
 	body.add_child(tree)
-	return card
 
 
 func _on_row_selected(tree: Tree) -> void:
@@ -194,6 +179,6 @@ func _on_row_selected(tree: Tree) -> void:
 	UIManager.show_screen("res://ui/screens/faction_detail_screen.tscn")
 
 
-## (Phase 92/93) Forming a group is the full-page Group Builder: every kind on offer, starting on the filter's (a tag team for "All").
+## (Phase 92/93) Forming a group is the full-page Group Builder: every kind on offer, starting on the tab's (a tag team for "All").
 func _open_create() -> void:
 	UIManager.open_group_builder(ALL_KINDS, null, String(_kinds()[0]))

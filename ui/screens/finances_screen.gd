@@ -394,8 +394,12 @@ func _build_arena_card() -> Control:
 	row.add_child(name_edit)
 	body.add_child(row)
 	var cost: int = Investments.get_arena_cost(_arena_size)
-	body.add_child(UITheme.label("Costs %s to build, then about %s a month in upkeep against %s a month in rent. Every show you put there saves its venue hire." % [
-		UITheme.money(cost), UITheme.money(int(round(cost * Investments.ARENA_UPKEEP))), UITheme.money(int(round(cost * Investments.ARENA_RENTAL)))], "Dim"))
+	# (Phase 119) These two cost lines must wrap: on one line, a Global promotion's bigger numbers made the cards wider than the page and pushed
+	# the whole screen - tabs and all - off both edges.
+	var cost_line := UITheme.label("Costs %s to build, then about %s a month in upkeep against %s a month in rent. Every show you put there saves its venue hire." % [
+		UITheme.money(cost), UITheme.money(int(round(cost * Investments.ARENA_UPKEEP))), UITheme.money(int(round(cost * Investments.ARENA_RENTAL)))], "Dim")
+	cost_line.autowrap_mode = TextServer.AUTOWRAP_WORD
+	body.add_child(cost_line)
 	var problem: String = Investments.check_arena(_arena_size)
 	var build := Button.new()
 	build.text = "Build for %s" % UITheme.money(cost)
@@ -466,9 +470,11 @@ func _build_streaming_card() -> Control:
 	body.add_child(name_row)
 	body.add_child(price_row)
 	var target: int = Investments.get_subscriber_target(_stream_price)
-	body.add_child(UITheme.label("Launching costs %s. At $%.2f it should grow towards about %s subscribers (%s a month) over its first year, for about %s a month in running costs." % [
+	var cost_line := UITheme.label("Launching costs %s. At $%.2f it should grow towards about %s subscribers (%s a month) over its first year, for about %s a month in running costs." % [
 		UITheme.money(Investments.get_launch_cost()), _stream_price, UITheme.number(target), UITheme.money(int(round(target * _stream_price))),
-		UITheme.money(int(Investments.STREAMING_BASE_COST.get(GameState.promotion.tier, 6000)) + int(round(target * Investments.STREAMING_COST_PER_SUB)))], "Dim"))
+		UITheme.money(int(Investments.STREAMING_BASE_COST.get(GameState.promotion.tier, 6000)) + int(round(target * Investments.STREAMING_COST_PER_SUB)))], "Dim")
+	cost_line.autowrap_mode = TextServer.AUTOWRAP_WORD
+	body.add_child(cost_line)
 	var problem: String = Investments.check_streaming()
 	var launch := Button.new()
 	launch.text = "Launch for %s" % UITheme.money(Investments.get_launch_cost())

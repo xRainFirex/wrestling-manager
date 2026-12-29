@@ -34,6 +34,7 @@ New "Phase N" sections go at the top of the newest `phases_*` file (the one with
 
 ## `phases_101-118.md` - Phases 101-118 and dated changes since (newest first)
 - Delegation: handing jobs to staff (Phase 117, save v38 unchanged)
+- Layout fixes, a real world map and the GitHub page (Phase 119, save v38 unchanged)
 - Delegation instructions and fuller delegated cards (Phase 118, save v38 unchanged)
 - Empty-card warning and "Have ... Book It" (2026-10-11, save v38 unchanged)
 - TV slot costs and clean content for delegated cards (2026-10-11, save v38 unchanged)

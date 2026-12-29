@@ -313,6 +313,9 @@ func _show_tab() -> void:
 	if not Divisions.get_women().is_empty() and _tab in ["Overview", "Character"]:
 		_keys.insert(1, "division")
 	tree.clear()
+	# (Phase 119) Down to one column first, so every other one is made afresh: a Tree column remembers the width it was last drawn at, and a
+	# longer title in it ("Time with Company" where "Division" was) wrapped onto two lines - a tall header row until the next repaint.
+	tree.columns = 1
 	tree.columns = _keys.size()
 	for i in range(_keys.size()):
 		var info: Dictionary = COLUMN_INFO[_keys[i]]

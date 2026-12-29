@@ -1186,6 +1186,8 @@ func _rebuild_sides(format_name: String) -> void:
 				fills.append({"label": "%s  (%s)" % [group_label, story.storyline_name], "names": names})
 		if not fills.is_empty():
 			var fill := OptionButton.new()
+			# (Phase 119) As wide as "Fill from...", not as its longest entry: a group with a long storyline name made the page wider than the screen.
+			fill.fit_to_longest_item = false
 			fill.add_item("Fill from...")
 			for entry in fills:
 				fill.add_item(String(entry["label"]))

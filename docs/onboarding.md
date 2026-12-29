@@ -121,7 +121,7 @@ shortcut) is the current, correct API - the winning side is always given.
 - Start screen and New Game wizard: launching opens a main menu (Continue /
   Resume, New Game, Load Game, Quit). New Game is three steps — create your
   booker profile (name, date of birth, nationality, avatar or uploaded image),
-  choose a promotion (take over one of five presets, or create your own with
+  choose a promotion (take over one of seven presets, or create your own with
   a name, wrestling style, roster size and colour), then confirm. The
   promotion's name/colour and your avatar show in the top bar.
 - Navigation and tabbed screens: the top bar has browser-style **< Back / > Forward** buttons (right-click
@@ -247,8 +247,8 @@ shortcut) is the current, correct API - the winning side is always given.
 - Staff opinions / next-champion suggestions on the Titles page are simple
   heuristics (fan popularity sort + fan-opinion thresholds); they don't use
   the Staff system.
-- Sponsor and TV "deals" are simple contracts (fee, length, renew/lapse) with
-  no negotiation - you take an offer or leave it (`Finances.sign_sponsor`). (Always read confidence through `get_reputation_tier()` /
+- Sponsor and TV deals are negotiated (phases 76 and 87) but are still
+  just a fee, a length and a few clauses. (Always read confidence through `get_reputation_tier()` /
   `get_confidence_tier()` — raw numbers must never reach the player.)
 - Manager is a name-string field on `Wrestler` (`manager_name`, matched to a Manager's
   `staff_name`) with a basic assign popup.
