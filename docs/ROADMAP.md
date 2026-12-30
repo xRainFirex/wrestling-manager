@@ -181,11 +181,18 @@ to build next, roughly by value:
   business and big investments - an arena and a streaming service - as late-game uses for cash; since run through the third three-year
   stress test, below, which found a Global promotion piling up cash - $6M -> $109M in three years; since retuned, see it.)
 
-## Recent phases (87-120): what they left open
+## Recent phases (87-121): what they left open
 
 (Older phase history - phases 1-86, the numbered rounds, the post-phase-55 debt sweep, the balance passes, the fan segments and the two
 three-year stress tests - is in ROADMAP_ARCHIVE.md, with their "Not built" notes; phases 72-86 moved there on 2026-09-27. Phase 95's
 prompt called it phase 90, which was taken. Phase 98's prompt called it phase 97, which was taken.)
+
+- Phase 121 (2026-12-30, save v38 unchanged) is built: **a realistic body diagram** (the user: "look a bit more realistic and have different
+  ones for male and female anatomy"). Shaded, muscled figures from the front and from behind, a man's and a woman's, still drawn in code, on
+  the wrestler profile and in the Medical popup. Checked with a throwaway scene (Godot 4.7.2, Linux): both genders on both screens, every zone
+  found under the mouse with the right tooltip, hover and injury marks. This number was pencilled in for "life after being sacked", now next.
+  - Not built: one build per gender (a super heavyweight looks like a cruiserweight), hair and skin aren't the wrestler's own, and left and
+    right limbs still share one health value.
 
 - Phase 120 (2026-12-30, save v38 unchanged) is built: **life inside rival promotions** (the user: rivals "should be filling out their rosters
   too... their wrestlers should have happiness levels... being over/under booked will force them to leave"). Rosters of your size (Global about
@@ -196,7 +203,7 @@ prompt called it phase 90, which was taken. Phase 98's prompt called it phase 97
   1,000 rival wrestlers) - no script errors, nobody on two rosters, no champion or storyline left behind by someone leaving. Rosters held;
   about 20-30% of people leave a year; fair bookers' morale 57-61, the worst (0.32) fell to 40 with 8 of 35 wanting out. Days take as long
   as before. A save made on the old code loaded and filled up in about nine months.
-  - Not built: brands, factions or more storyline kinds for rivals (planned: phase 123); rivals firing a bad booker; their house shows aren't
+  - Not built: brands, factions or more storyline kinds for rivals (planned: phase 124); rivals firing a bad booker; their house shows aren't
     listed; no trades between rivals; a wrestler's mood there doesn't colour their opinion of you.
   - Seen, not new: Independent rivals nearly all fold within three years (old code too).
 

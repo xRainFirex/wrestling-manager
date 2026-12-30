@@ -279,7 +279,7 @@ func _build_body_meter(w: Wrestler) -> Control:
 	split.add_theme_constant_override("separation", 18)
 	column.add_child(split)
 	var figure := BodyConditionView.new()
-	figure.custom_minimum_size = Vector2(190, 300)
+	figure.custom_minimum_size = Vector2(240, 320)
 	figure.set_wrestler(w)
 	split.add_child(figure)
 	var grid := GridContainer.new()

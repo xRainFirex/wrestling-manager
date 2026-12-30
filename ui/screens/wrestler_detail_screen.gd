@@ -1940,7 +1940,7 @@ func _build_body_preview(w: Wrestler) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	var figure := BodyConditionView.new()
-	figure.custom_minimum_size = Vector2(120, 190)
+	figure.custom_minimum_size = Vector2(180, 236)
 	figure.set_wrestler(w)
 	row.add_child(figure)
 	var column := VBoxContainer.new()
