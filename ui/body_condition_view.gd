@@ -172,13 +172,13 @@ func _draw_part(part: Dictionary, origin: Vector2, scale_factor: float) -> void:
 		draw_polyline(outline, base.darkened(0.55), 1.0, true)
 
 
-## A white cross in a red disc: where the injury is.
+## A white cross in a dark red disc: where the injury is. White in the light theme too, whose text colour would vanish on the red.
 func _draw_cross(centre: Vector2, radius: float) -> void:
 	draw_circle(centre, radius, UITheme.RED_DARK, true, -1.0, true)
-	draw_circle(centre, radius, UITheme.TEXT, false, 1.5, true)
+	draw_circle(centre, radius, Color.WHITE, false, 1.5, true)
 	var arm: float = radius * 0.45
-	draw_line(centre - Vector2(arm, arm), centre + Vector2(arm, arm), UITheme.TEXT, 2.0, true)
-	draw_line(centre - Vector2(arm, -arm), centre + Vector2(arm, -arm), UITheme.TEXT, 2.0, true)
+	draw_line(centre - Vector2(arm, arm), centre + Vector2(arm, arm), Color.WHITE, 2.0, true)
+	draw_line(centre - Vector2(arm, -arm), centre + Vector2(arm, -arm), Color.WHITE, 2.0, true)
 
 
 ## Points from a figure's own space, scaled and moved to where it stands in the control.
