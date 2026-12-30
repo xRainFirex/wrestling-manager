@@ -334,7 +334,12 @@ static func is_poachable(w: Wrestler) -> bool:
 	if not is_rival_talent(w) or w.retired or w.retire_on_day >= 0 or w.loan_direction == "out":
 		return false
 	# (Phase 99) A handshake (Verbal) deal binds nobody: you can approach them at any time, as rivals can court yours.
-	return w.contract_weeks_remaining <= POACH_WINDOW_WEEKS or w.morale < POACH_UNHAPPY_MORALE or w.contract_type == "Verbal"
+	return w.contract_weeks_remaining <= POACH_WINDOW_WEEKS or is_unhappy_there(w) or w.contract_type == "Verbal"
+
+
+## (Phase 120) Unhappy where they are: low morale, or they have asked their promotion to let them go (RivalLife).
+static func is_unhappy_there(w: Wrestler) -> bool:
+	return w.morale < POACH_UNHAPPY_MORALE or RivalLife.wants_out(get_employer(w), w)
 
 
 ## Every rival wrestler you could approach right now, most popular first.
@@ -356,7 +361,9 @@ static func describe_poach_window(w: Wrestler) -> String:
 	var reasons: Array[String] = []
 	if w.contract_weeks_remaining <= POACH_WINDOW_WEEKS:
 		reasons.append("deal with %s ends in %s" % [rival.rival_name, Contracts.describe_weeks(w.contract_weeks_remaining)])
-	if w.morale < POACH_UNHAPPY_MORALE:
+	if RivalLife.wants_out(rival, w):
+		reasons.append("wants to leave %s" % rival.rival_name)
+	elif w.morale < POACH_UNHAPPY_MORALE:
 		reasons.append("unhappy at %s" % rival.rival_name)
 	if w.contract_type == "Verbal":
 		reasons.append("only a handshake deal with %s - no buyout" % rival.rival_name)
@@ -366,7 +373,7 @@ static func describe_poach_window(w: Wrestler) -> String:
 
 ## What their price is multiplied by for jumping ship (see Contracts.get_ask): less when they are unhappy where they are.
 static func get_poach_premium(w: Wrestler) -> float:
-	return POACH_PREMIUM_UNHAPPY if w.morale < POACH_UNHAPPY_MORALE else POACH_PREMIUM
+	return POACH_PREMIUM_UNHAPPY if is_unhappy_there(w) else POACH_PREMIUM
 
 
 ## What you pay their promotion to release them early: BUYOUT_PER_WEEK of their worth for every week left, at most MAX_BUYOUT_SHOWS wages.
@@ -467,6 +474,7 @@ static func trade(theirs: Wrestler, yours: Wrestler) -> String:
 	if not wanted_out:
 		yours.morale = maxi(yours.morale - TRADED_MORALE, 0)
 		Contracts.change_opinion(yours, -TRADED_MORALE)
+	RivalLife.count_move(rival, "left")
 	Rivals.add_log(rival, "Traded %s to %s for %s." % [theirs.wrestler_name, GameState.promotion.promotion_name, yours.wrestler_name])
 	Inbox.post("Talent", "Trade done: %s for %s" % [theirs.wrestler_name, yours.wrestler_name],
 		"%s has joined you from %s, and %s has gone the other way." % [theirs.wrestler_name, rival.rival_name, yours.wrestler_name],
@@ -504,6 +512,7 @@ static func poach(w: Wrestler, terms: Dictionary) -> String:
 		Finances.record_expense("Wages", buyout, "Buyout - %s from %s" % [w.wrestler_name, rival.rival_name])
 		rival.cash += buyout
 	rival.momentum = clampf(rival.momentum - 1.0, -30.0, 30.0)
+	RivalLife.count_move(rival, "left")
 	Rivals.add_log(rival, "Lost %s to %s." % [w.wrestler_name, GameState.promotion.promotion_name])
 	Inbox.post("Talent", "%s has jumped from %s" % [w.wrestler_name, rival.rival_name],
 		"%s has left %s to sign with you (%s a show for %s)%s." % [w.wrestler_name, rival.rival_name, UITheme.money(salary), UITheme.plural(int(terms["years"]), "year"),

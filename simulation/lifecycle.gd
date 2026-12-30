@@ -35,7 +35,6 @@ const RIVALS: Array[String] = [
 const MAX_ALUMNI: int = 400
 const BECOME_STAFF_CHANCE: float = 0.35
 const RETIRE_NOTICE_DAYS: int = 45
-const ELSEWHERE_RETURN_CHANCE: float = 0.7
 ## (After phase 104) Where someone who leaves the pool works when every rival is full (see sign_elsewhere).
 const ELSEWHERE_EMPLOYER: String = "the independent circuit"
 ## How long (in weeks) a deal with a rival lasts.
@@ -139,7 +138,15 @@ static func _elsewhere_contracts() -> void:
 		w.contract_weeks_remaining -= 4
 		if w.contract_weeks_remaining > 0:
 			continue
-		if randf() < ELSEWHERE_RETURN_CHANCE:
+		# (Phase 120) A rival's wrestler re-signs or not on how things have gone there (RivalLife.renew), and goes where they can.
+		var rival: Rival = Rivals.find(w.employer)
+		if rival != null and not rival.folded:
+			RivalLife.ensure_plan(rival)
+			if not RivalLife.renew(rival, w):
+				RivalLife.leave(rival, w, "didn't renew")
+			continue
+		# (Most on the circuit carry on there; only a name or a promising one comes looking to you.)
+		if w.ever_yours or Bidding.get_value(w) >= 45.0 or randf() < 0.1:
 			GameState.other_wrestlers.erase(w)
 			FreeAgency.add_to_pool(w)
 			if w.ever_yours or w.popularity >= 60:
@@ -196,6 +203,10 @@ static func sign_with(w: Wrestler, employer: String, weeks: int) -> void:
 	w.contract_weeks_remaining = weeks
 	w.contract_type = "Verbal" if randf() < VERBAL_DEAL_SHARE else "Written"
 	w.rival_offers = []
+	# (Phase 120) A fresh start: they haven't been left off any shows here yet, and a new job lifts anyone.
+	w.last_match_day = GameState.get_total_days_elapsed()
+	w.morale = maxi(w.morale, 62)
+	RivalLife.count_move(Rivals.find(employer), "joined")
 	if not GameState.other_wrestlers.has(w):
 		GameState.other_wrestlers.append(w)
 
@@ -213,6 +224,8 @@ static func retire(w: Wrestler, reason: String) -> void:
 			held.append(title.title_name)
 		FreeAgency.remove_from_roster(w, "retired")
 	GameState.free_agents.erase(w)
+	if GameState.other_wrestlers.has(w):
+		RivalLife.count_move(Rivals.find(w.employer), "left")
 	GameState.other_wrestlers.erase(w)
 	GameState.trainees.erase(w)
 	GameState.prospects.erase(w)

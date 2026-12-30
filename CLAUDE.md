@@ -52,6 +52,8 @@ flags). The rules that matter most:
   `StaffState.delegation`. Its `daily_update` runs after the rest of the day (booking last, so same-day TV deals get a card). Delegated
   shows run through a hidden `event_detail_screen` (`Delegation.run_todays_shows`, called from `main_layout`), so `_run_show` must
   never need a popup. The UI is the Staff screen's Delegation tab (`DelegationPanel`).
+- **Rivals:** `Rivals` (`simulation/rivals.gd`) runs their shows, titles, TV and money; `RivalLife` (`simulation/rival_life.gd`, phase 120) their
+  roster size, signings, bookers' fairness, morale and departures. Their wrestlers are in `GameState.other_wrestlers`, by `employer`.
 - **New-game choices:** there is no difficulty setting any more; the player picks a starting budget (`Career.get_budget_value`) and a
   talent market size (`TalentMarket.WORLD_SIZES`, 1,000-6,000 workers, which drives sim speed and save size).
 - **Screen layout:** screens are "locked frames" (`UITheme.rebuild_frame` / `locked_page`) that never scroll as a page; a `Tree` fills
