@@ -15,11 +15,13 @@ class_name PromotionDetailScreen
 ## (Phase 104) The Overview lists all its weekly shows and its running storylines (heat as a bar), champions include tag teams, the
 ## Roster says who is injured and for how long, show cards mark development shows and storyline matches, and Business lists each TV
 ## deal (network, fee, when it is up, last rating) and what its TV earns against its tier's usual.
+## (Phase 120) The Overview has an "Inside the Company" card (its plan, booker, locker room, what it is short of, comings and goings), the
+## Roster shows how each wrestler is used and how they feel - the last only for people your scouts know - and Business its wage bill (RivalLife).
 
 const PATH: String = "res://ui/screens/promotion_detail_screen.tscn"
 const TABS: Array[String] = ["Overview", "Roster", "Championships", "Shows", "Business"]
-const ROSTER_COLUMNS: Array[String] = ["Name", "Gender", "Age", "Nationality", "Style", "Ability", "Popularity", "Deal", "Champion", "Status"]
-const ROSTER_WIDTHS: Array[int] = [280, 100, 70, 160, 140, 170, 150, 210, 300, 200]
+const ROSTER_COLUMNS: Array[String] = ["Name", "Gender", "Age", "Nationality", "Style", "Ability", "Popularity", "Used", "Mood", "Deal", "Champion", "Status"]
+const ROSTER_WIDTHS: Array[int] = [240, 105, 60, 130, 155, 150, 175, 155, 125, 280, 330, 180]
 const WEEKS_SHOWN: int = 12
 
 @onready var page: VBoxContainer = $Page
@@ -140,6 +142,7 @@ func _build_overview(rival: Rival) -> void:
 		facts.add_child(UITheme.kv(String(pair[0]), String(pair[1])))
 	id_body.add_child(facts)
 	left.add_child(identity)
+	left.add_child(_build_inside_card(rival))
 
 	var news: PanelContainer = UITheme.titled_card("Recent News")
 	var news_body: VBoxContainer = UITheme.card_body(news)
@@ -184,6 +187,23 @@ func _build_overview(rival: Rival) -> void:
 			champs_body.add_child(UITheme.kv(String(title["name"]), "Vacant", UITheme.TEXT_MUTED))
 	right.add_child(champs_card)
 	right.add_child(_build_storylines_card(rival))
+
+
+## (Phase 120) Inside the company: how it is run, how its people feel and who it is looking for (RivalLife).
+func _build_inside_card(rival: Rival) -> Control:
+	RivalLife.ensure_plan(rival)
+	var card: PanelContainer = UITheme.titled_card("Inside the Company")
+	var body: VBoxContainer = UITheme.card_body(card)
+	body.add_theme_constant_override("separation", 8)
+	body.add_child(UITheme.kv("The plan", "%s. %s" % [rival.style, RivalLife.STYLES[rival.style]["blurb"]]))
+	body.add_child(UITheme.kv("The booker", "Looks after everyone" if rival.fairness >= 0.75 else ("Fair enough" if rival.fairness >= 0.5 else "Plays favourites"),
+		UITheme.GREEN if rival.fairness >= 0.75 else (UITheme.TEXT if rival.fairness >= 0.5 else UITheme.ORANGE)))
+	var mood: String = RivalLife.describe_locker_room(rival)
+	body.add_child(UITheme.kv("Locker room", mood, {"Happy": UITheme.GREEN, "Uneasy": UITheme.ORANGE, "In trouble": UITheme.RED}.get(mood, UITheme.TEXT)))
+	var needs: Array[String] = RivalLife.get_needs(rival)
+	body.add_child(UITheme.kv("Looking for", ", ".join(PackedStringArray(needs)) if not needs.is_empty() else "Nothing in particular"))
+	body.add_child(UITheme.kv("Comings and goings", "%d in, %d out since you started" % [int(rival.moves.get("joined", 0)), int(rival.moves.get("left", 0))]))
+	return card
 
 
 ## (Phase 104) Its running storylines: what each is, how long it has run and how hot it is.
@@ -256,12 +276,14 @@ func _build_roster(rival: Rival) -> void:
 		rows.append({
 			"w": w, "name": w.wrestler_name, "gender": "Woman" if w.is_female() else "Man", "age": w.age, "nationality": w.nationality,
 			"style": _seen_style(w), "ability": String(ability["display"]), "ability_sort": float(ability.get("stars", 0.0)),
-			"popularity": w.popularity, "deal": "%s, %s left" % [w.contract_type, Contracts.describe_weeks(w.contract_weeks_remaining)],
+			"popularity": w.popularity, "used": RivalLife.describe_work(rival, w), "used_sort": float(rival.people.get(w.wrestler_name, {}).get("work", 0.0)),
+			"mood": RivalLife.describe_mood(rival, w), "mood_sort": (w.morale - (100 if RivalLife.wants_out(rival, w) else 0)) if RivalLife.can_read(rival, w) else 1000,
+			"deal": "%s, %s left" % [w.contract_type, Contracts.describe_weeks(w.contract_weeks_remaining)],
 			# (Phase 104) Tag titles too, and how long an injury has left.
 			"deal_sort": w.contract_weeks_remaining, "champion": ", ".join(PackedStringArray(Rivals.get_titles_held(rival, w.wrestler_name))),
 			"status": ("Injured, %s" % UITheme.plural(w.injury_weeks_remaining, "week")) if w.is_injured else ("Approachable" if Bidding.is_poachable(w) else ""),
 		})
-	var keys: Array[String] = ["name", "gender", "age", "nationality", "style", "ability_sort", "popularity", "deal_sort", "champion", "status"]
+	var keys: Array[String] = ["name", "gender", "age", "nationality", "style", "ability_sort", "popularity", "used_sort", "mood_sort", "deal_sort", "champion", "status"]
 	var key: String = keys[_sort_column]
 	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		if a[key] == b[key]:
@@ -297,12 +319,16 @@ func _build_roster(rival: Rival) -> void:
 		item.set_custom_color(5, UITheme.GOLD)
 		item.set_text(6, GameState.get_reputation_tier(w.popularity))
 		item.set_custom_color(6, UITheme.tier_color(GameState.get_tier_index(w.popularity)))
-		item.set_text(7, row["deal"])
-		item.set_custom_color(7, UITheme.ORANGE if w.contract_type == "Verbal" else UITheme.TEXT_DIM)
-		item.set_text(8, row["champion"])
-		item.set_custom_color(8, UITheme.GOLD_LIGHT)
-		item.set_text(9, row["status"])
-		item.set_custom_color(9, UITheme.RED if w.is_injured else UITheme.GREEN)
+		item.set_text(7, row["used"])
+		item.set_custom_color(7, UITheme.ORANGE if String(row["used"]) in ["Overworked", "Not used", "At home"] else UITheme.TEXT_DIM)
+		item.set_text(8, row["mood"])
+		item.set_custom_color(8, RivalLife.get_mood_color(row["mood"]))
+		item.set_text(9, row["deal"])
+		item.set_custom_color(9, UITheme.ORANGE if w.contract_type == "Verbal" else UITheme.TEXT_DIM)
+		item.set_text(10, row["champion"])
+		item.set_custom_color(10, UITheme.GOLD_LIGHT)
+		item.set_text(11, row["status"])
+		item.set_custom_color(11, UITheme.RED if w.is_injured else UITheme.GREEN)
 		var stripe: Color = UITheme.BG_CARD if i % 2 == 0 else UITheme.BG_ROW_STRIPE
 		for col in range(ROSTER_COLUMNS.size()):
 			item.set_custom_bg_color(col, stripe)
@@ -311,7 +337,7 @@ func _build_roster(rival: Rival) -> void:
 			_sort_ascending = not _sort_ascending
 		else:
 			_sort_column = column
-			_sort_ascending = column in [0, 1, 3, 4]
+			_sort_ascending = column in [0, 1, 3, 4, 8]
 		_build()
 	)
 	tree.item_activated.connect(func():
@@ -320,7 +346,7 @@ func _build_roster(rival: Rival) -> void:
 			_open_wrestler(picked.get_metadata(0))
 	)
 	body.add_child(tree)
-	var key_label := UITheme.label("%s. Ability is what your scouts know; popularity and deals are public. Double-click a wrestler to open their profile. \"Approachable\" wrestlers will hear an offer now (a handshake deal, or one about to run out)." % UITheme.plural(roster.size(), "wrestler"), "Small")
+	var key_label := UITheme.label("%s. Ability and mood are what your scouts know; popularity, use and deals are public. Double-click a wrestler to open their profile. \"Approachable\" wrestlers will hear an offer now (a handshake deal, one about to run out, or unhappy where they are)." % UITheme.plural(roster.size(), "wrestler"), "Small")
 	key_label.add_theme_color_override("font_color", UITheme.TEXT_DIM)
 	key_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	body.add_child(key_label)
@@ -558,6 +584,10 @@ func _build_business(rival: Rival) -> void:
 	outlook_body.add_theme_constant_override("separation", 8)
 	outlook_body.add_child(UITheme.kv("Turnover", "About %s a month at their size" % UITheme.money(Rivals.get_monthly_base(rival))))
 	outlook_body.add_child(UITheme.kv("Reserves", "%s (%s)" % [money_word, "%.1f months of turnover" % reserve if rival.cash >= 0 else "in debt"]))
+	var pressure: float = RivalLife.get_wage_pressure(rival)
+	outlook_body.add_child(UITheme.kv("Wage bill", "%s a show for %s - %s" % [UITheme.money(RivalLife.get_payroll(rival)), UITheme.plural(Rivals.get_roster(rival).size(), "wrestler"),
+		"more than they can carry" if pressure > 1.12 else ("well within their means" if pressure < 0.92 else "about right for their size")],
+		UITheme.ORANGE if pressure > 1.12 else UITheme.TEXT))
 	var direction: String = "Holding steady at %s." % rival.tier
 	if rival.fan_base >= Rivals.RISE_FAN_BASE and rival.tier != "Global":
 		direction = "Big enough to move up a tier if it lasts (%d of %d months)." % [rival.tier_streak, Rivals.STREAK_TO_CHANGE]

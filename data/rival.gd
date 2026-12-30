@@ -87,6 +87,20 @@ class_name Rival
 ## Its tag teams, for its tag titles: {"name", "members": [two names]}. Formed and broken up by Rivals.ensure_tag_teams.
 @export var tag_teams: Array[Dictionary] = []
 
+## (Phase 120) LIFE INSIDE THE PROMOTION (RivalLife) - defaulted exports, so an older save's rivals are filled in as they are read
+## (RivalLife.ensure_plan). Its style (RivalLife.STYLES), how fairly its booker treats people (0-1; below 0 = not decided yet), and the roster
+## size it aims for (`goal_tier`: the tier that goal was set for - it is set again when the promotion changes size).
+@export var style: String = ""
+@export var fairness: float = -1.0
+@export var roster_goal: int = 0
+@export var goal_tier: String = ""
+## How it has used its people, by name: {"work" (matches a week, a running average), "spot" (0 opener - 1 main event, likewise), "week" (matches
+## so far this week), "sour" (weeks unhappy), "why" (the reason, in words), "wants_out", "push_until", "away_until" (days)}.
+@export var people: Dictionary = {}
+## Comings and goings since it began keeping count: {"joined", "left"}. And the wage bill it is built to carry (RivalLife.pay_wages).
+@export var moves: Dictionary = {}
+@export var wage_norm: int = 0
+@export var norm_tier: String = ""
 ## A logo (cropped square, 256x256 PNG bytes - see Portraits). Empty = no logo. Set by a mod's
 ## Importer, never by generation.
 @export var logo_png: PackedByteArray = PackedByteArray()

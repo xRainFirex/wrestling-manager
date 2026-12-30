@@ -125,7 +125,7 @@ Fourteen territories, each with its own taste in wrestling, its own market and i
 
 ![The world map](docs/screenshots/world_map.png)
 
-- **Rival promotions** run their own weekly TV, crown their own champions, tell their own stories and get their own injuries. They fight you in the ratings, bid for the talent you want, and court your unhappy stars.
+- **Rival promotions** run full rosters and weekly TV, crown their own champions and tell their own stories. Their wrestlers can be overworked, forgotten or fed up, and the unhappy ones leave. They fight you in the ratings, bid for the talent you want, and court your unhappy stars.
 - **Free agency** covers thousands of wrestlers worldwide, with scouts, tryout camps, a shortlist and work visas.
 
 ![Rival promotions](docs/screenshots/rivals_promotions.png)

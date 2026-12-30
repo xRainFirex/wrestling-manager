@@ -1185,7 +1185,7 @@ static func apply_storylines(mod_name: String) -> Array[Storyline]:
 ## A mod's rivals.json entries, raw and in file order (only ones with a name) - used by
 ## Rivals.create_rivals to substitute name/tier/color INTO each rival's construction (never
 ## rename a Rival after the fact: Rival.employer is baked into every one of its recruited
-## wrestlers the moment they're made in Rivals._recruit_new, so a post-hoc rename would orphan
+## wrestlers the moment they're made in Rivals.recruit_new, so a post-hoc rename would orphan
 ## them). "" (empty) if the mod has no rivals.json.
 static func get_rival_overrides(mod_name: String) -> Array[Dictionary]:
 	var found: Array[Dictionary] = []

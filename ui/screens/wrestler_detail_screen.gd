@@ -565,6 +565,12 @@ func _build_deal_card(w: Wrestler) -> Control:
 		var window: String = Bidding.describe_poach_window(w)
 		body.add_child(UITheme.kv("Approach", window if Bidding.is_poachable(w) else "Not yet", UITheme.GREEN if Bidding.is_poachable(w) else UITheme.TEXT_DIM))
 		body.add_child(UITheme.kv("Buyout", UITheme.money(Bidding.get_buyout_fee(w))))
+		# (Phase 120) How they are used there, and how they feel about it (if your scouts know them).
+		var employer: Rival = Bidding.get_employer(w)
+		if employer != null and w.loan_direction != "out":
+			var mood: String = RivalLife.describe_mood(employer, w)
+			body.add_child(UITheme.kv("Used there", RivalLife.describe_work(employer, w)))
+			body.add_child(UITheme.kv("Mood there", mood if mood != "?" else "Your scouts don't know", RivalLife.get_mood_color(mood)))
 	body.add_child(UITheme.kv("Opinion of you", Contracts.get_opinion_word(w.opinion_of_you), UITheme.tier_color(clampi(int(w.opinion_of_you / 20.0), 0, 4))))
 	if TalentMarket.needs_visa(w.nationality):
 		body.add_child(UITheme.kv("Work visa", "Needed - %s, about %d days" % [UITheme.money(TalentMarket.get_visa_fee()), TalentMarket.get_visa_days(w.nationality)], UITheme.ORANGE))

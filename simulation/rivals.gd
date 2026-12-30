@@ -11,7 +11,8 @@ class_name Rivals
 ##   you) and, some months later, a new promotion launches; a rival short of talent recruits new faces.
 ## - THEY TAKE PART IN: the ratings (Ratings), the fight for talent (Bidding), and Lifecycle.sign_elsewhere (free agents
 ##   who leave your pool go to the rival that wants them).
-## The wrestlers a rival employs live and age like everyone elsewhere (Lifecycle); they don't improve or win titles.
+## The wrestlers a rival employs live and age like everyone elsewhere (Lifecycle). (Phase 120) How big a roster it wants, how its people are used
+## and feel, who leaves and who it signs instead is RivalLife.
 ## - THEIR SHOWS (phase 56): every week's TV show (from Ratings.weekly_update, once its rating is known) and a monthly flagship
 ##   (monthly_update) are simulated as a compact card of 3-5 matches from its own roster (run_show) and kept on Rival.recent_shows
 ##   for the Rivals screen's inspection view. A card is flavour worked out from the promotion's show quality and its wrestlers:
@@ -45,9 +46,11 @@ class_name Rivals
 
 const TIER_RANK: Dictionary = {"Independent": 0, "Regional": 1, "National": 2, "Global": 3}
 const RANK_TIER: Array[String] = ["Independent", "Regional", "National", "Global"]
-## How many wrestlers a rival of each tier likes to have. (Phase 104: a Global or National rival grew - from 22 and 16 - to staff its
-## extra weekly shows and tag division.)
-const TARGET_SIZE: Dictionary = {"Global": 30, "National": 20, "Regional": 11, "Independent": 6}
+## (Phase 120) Matches on a card, by tier: a full roster needs fuller shows ([fewest, most] on a weekly show, then a flagship's).
+const WEEKLY_MATCHES: Dictionary = {"Global": [6, 8], "National": [5, 7], "Regional": [5, 6], "Independent": [4, 5]}
+const FLAGSHIP_MATCHES: Dictionary = {"Global": 10, "National": 9, "Regional": 7, "Independent": 6}
+## The share of the roster whose average is its strength (get_strength): the best eight of the thirty a Global rival used to have.
+const STRENGTH_SHARE: float = 0.27
 ## Roughly what a rival of each tier takes in a month (its money moves by a fraction of this).
 const MONTHLY_BASE: Dictionary = {"Global": 1200000, "National": 150000, "Regional": 24000, "Independent": 3000}
 const POP_OFFSET: Dictionary = {"Global": 12, "National": 4, "Regional": 0, "Independent": -10}
@@ -147,7 +150,7 @@ const TEAM_SECOND: Array[String] = ["Outlaws", "Vipers", "Headhunters", "Striker
 ## roster of its own. The first has its show on the same night as your first TV deal, so you meet it at once.
 ## `mod_name`'s rivals.json (if it has one) overrides name/tier/color for each slot, in file order - threaded
 ## INTO make_rival's construction rather than renamed afterwards: a wrestler's `employer` is set the moment
-## they're recruited (see _recruit_new), so a post-hoc rename would orphan that rival's whole roster.
+## they're recruited (see recruit_new), so a post-hoc rename would orphan that rival's whole roster.
 static func create_rivals(mod_name: String = "") -> void:
 	GameState.rivals = []
 	var player_rank: int = int(TIER_RANK.get(GameState.promotion.tier, 1))
@@ -247,7 +250,15 @@ static func make_rival(rival_name: String, tier: String, color: Color, night: in
 	rival.quality = clampf(45.0 + randf_range(-8.0, 8.0) + (TIER_RANK[tier] - 1) * 5.0, 10.0, 90.0)
 	rival.cash = int(float(MONTHLY_BASE[tier]) * randf_range(4.0, 8.0))
 	rival.founded_day = GameState.get_total_days_elapsed()
-	_recruit_new(rival, int(TARGET_SIZE[tier]) + randi_range(-2, 1))
+	# (Phase 120) A full roster for its size, shaped into a pyramid like yours (a big roster isn't all main-eventers), with a women's division.
+	RivalLife.ensure_plan(rival)
+	var size: int = rival.roster_goal + randi_range(-3, 1)
+	var women: int = 0 if rival.women_only else Divisions.get_starting_women(size, tier)
+	recruit_new(rival, women, "Female")
+	recruit_new(rival, size - women, "" if women == 0 else "Male")
+	WrestlerGenerator.shape_card(get_roster(rival), tier)
+	for w in get_roster(rival):
+		w.salary_per_show = RivalLife.get_wage(rival, w)
 	# (Phase 104) Its weekly shows, each with a TV deal (a database's own list - "tv_shows" - or its tier's usual line-up).
 	_setup_tv(rival, setup.get("tv_shows", []))
 	return rival
@@ -291,21 +302,22 @@ static func _record_flagship(rival: Rival, card: Dictionary) -> void:
 		rival.flagship_history.pop_front()
 
 
-## Signs `count` new faces (unknown wrestlers) to a rival.
-static func _recruit_new(rival: Rival, count: int) -> void:
+## Signs `count` new faces (unknown wrestlers) to a rival: of one gender if asked, and (phase 120) in an age range.
+static func recruit_new(rival: Rival, count: int, gender: String = "", ages: Array = [20, 40]) -> void:
 	# (Phase 101) A women's promotion signs women; one based outside the USA mostly signs locals (Market.get_local_bank).
 	var local_bank: String = Market.get_local_bank(rival.home_region)
 	for i in range(count):
 		var bank: String = local_bank if local_bank != "" and randf() < WrestlerGenerator.LOCAL_SHARE else ""
-		var w: Wrestler = WrestlerGenerator.generate_wrestler([], 20, 40, "Female" if rival.women_only else "", bank)
+		var w: Wrestler = WrestlerGenerator.generate_wrestler([], int(ages[0]), int(ages[1]), "Female" if rival.women_only else gender, bank)
 		w.popularity = clampi(w.popularity + int(POP_OFFSET[rival.tier]) + randi_range(-6, 6), 5, 95)
 		FreeAgency._make_name_unique(w, [] as Array[Wrestler])
 		w.employer = rival.rival_name
 		w.contract_weeks_remaining = randi_range(20, 150)
 		# (Phase 99) Some are only on a handshake deal - approachable at any time (Bidding.is_poachable), as on your own roster.
 		w.contract_type = "Verbal" if randf() < Lifecycle.VERBAL_DEAL_SHARE else "Written"
-		w.salary_per_show = Contracts.get_market_wage(w)
+		w.salary_per_show = RivalLife.get_wage(rival, w)
 		w.opinion_of_you = randi_range(42, 58)
+		w.last_match_day = GameState.get_total_days_elapsed() - randi_range(0, 13)
 		GameState.other_wrestlers.append(w)
 
 
@@ -343,7 +355,7 @@ static func get_top_stars(rival: Rival, count: int = 3) -> Array[Wrestler]:
 	return top
 
 
-## How strong the roster is, 0-100: the best eight wrestlers' ability and popularity.
+## How strong the roster is, 0-100: its best people's ability and popularity (STRENGTH_SHARE of the roster, at least eight).
 static func get_strength(rival: Rival) -> float:
 	var values: Array[float] = []
 	for w in get_roster(rival):
@@ -353,14 +365,15 @@ static func get_strength(rival: Rival) -> float:
 	values.sort()
 	values.reverse()
 	var total: float = 0.0
-	var count: int = mini(values.size(), 8)
+	var count: int = mini(values.size(), maxi(int(round(values.size() * STRENGTH_SHARE)), 8))
 	for i in range(count):
 		total += values[i]
 	return total / count
 
 
 static func get_target_size(rival: Rival) -> int:
-	return int(TARGET_SIZE[rival.tier])
+	RivalLife.ensure_plan(rival)
+	return rival.roster_goal
 
 
 static func get_monthly_base(rival: Rival) -> int:
@@ -486,7 +499,7 @@ const MAIN_EVENT_LIFT: float = 0.3
 static func _build_card(rival: Rival, kind: String, day: int, live: bool = false, show_index: int = 0) -> Dictionary:
 	var available: Array[Wrestler] = []
 	for w in get_roster(rival):
-		if not w.is_injured:
+		if not w.is_injured and (not live or RivalLife.is_available(rival, w)):
 			available.append(w)
 	if available.size() < 2:
 		return {}
@@ -502,7 +515,8 @@ static func _build_card(rival: Rival, kind: String, day: int, live: bool = false
 		available = _show_pools(rival, available)[index]
 		if available.size() < 2:
 			return {}
-	var wanted: int = 6 if flagship else randi_range(3, 4)
+	var span: Array = WEEKLY_MATCHES.get(rival.tier, [4, 5])
+	var wanted: int = int(FLAGSHIP_MATCHES.get(rival.tier, 6)) if flagship else randi_range(int(span[0]), int(span[1]))
 	var used: Array[Wrestler] = []
 	var matches: Array[Dictionary] = []
 	var main_event: Dictionary = {}
@@ -533,8 +547,12 @@ static func _build_card(rival: Rival, kind: String, day: int, live: bool = false
 	if main_event.is_empty():
 		var top: Array[Wrestler] = _unused(available, used)
 		if not top.is_empty():
-			var lead: Wrestler = top[0]
-			var same: Array[Wrestler] = top.filter(func(w: Wrestler) -> bool: return w.is_female() == lead.is_female())
+			# (Phase 120) One of the top few leads, not always the same person - the rest are the most popular who could face them.
+			var lead: Wrestler = top[0] if flagship else top[randi() % mini(top.size(), 5)]
+			var same: Array[Wrestler] = top.filter(func(w: Wrestler) -> bool: return w != lead and w.is_female() == lead.is_female()).slice(0, 7)
+			if not flagship:
+				same.shuffle()
+			same.push_front(lead)
 			var size: int = 4 if same.size() >= 4 and available.size() >= 10 and randf() < 0.2 else 2
 			if same.size() >= size:
 				var people: Array[Wrestler] = []
@@ -550,6 +568,11 @@ static func _build_card(rival: Rival, kind: String, day: int, live: bool = false
 		main_event["stars"] = snappedf(clampf(float(main_event["stars"]) + MAIN_EVENT_LIFT, 0.5, 5.0), 0.25)
 	var pool: Array[Wrestler] = _unused(available, used)
 	pool.shuffle()
+	if live:
+		# (Phase 120) Whoever has the best case for a match is booked first (the pool is popped from the back) - scored once, then sorted.
+		var scored: Array = pool.map(func(w: Wrestler) -> Array: return [RivalLife.get_booking_case(rival, w), w])
+		scored.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+		pool.assign(scored.map(func(entry: Array) -> Wrestler: return entry[1]).slice(maxi(scored.size() - wanted * 4, 0)))
 	while matches.size() < wanted - 1 and pool.size() >= 2:
 		var first: Wrestler = pool.pop_back()
 		var same: Array[Wrestler] = pool.filter(func(w: Wrestler) -> bool: return w.is_female() == first.is_female())
@@ -933,7 +956,12 @@ static func _apply_card(rival: Rival, card: Dictionary) -> void:
 		by_name[w.wrestler_name] = w
 	var flagship: bool = card["kind"] == "flagship"
 	var hurt: Array[Wrestler] = []
+	var card_size: float = maxf(float((card["matches"] as Array).size() - 1), 1.0)
 	for card_match in card["matches"]:
+		# (Phase 120) How high on the card this is, for how its people feel about it (a title match is never a slight).
+		var spot: float = float((card["matches"] as Array).find(card_match)) / card_size
+		if card_match.has("title") or card_match.has("story"):
+			spot = maxf(spot, 0.75)
 		var sides: Array = card_match["sides"]
 		var winner_side: int = int(card_match["winner_side"])
 		for i in range(sides.size()):
@@ -941,6 +969,7 @@ static func _apply_card(rival: Rival, card: Dictionary) -> void:
 				var w: Wrestler = by_name.get(wrestler_name)
 				if w == null:
 					continue
+				RivalLife.note_match(rival, w, spot)
 				if i == winner_side:
 					rival.loss_streaks.erase(wrestler_name)
 					if flagship:
@@ -950,7 +979,7 @@ static func _apply_card(rival: Rival, card: Dictionary) -> void:
 					rival.loss_streaks[wrestler_name] = streak
 					if streak >= LOSS_STREAK_SLIP:
 						w.popularity = clampi(w.popularity - randi_range(1, 2), 0, 100)
-				if not w.is_injured and randf() < INJURY_CHANCE * Medical.get_body_injury_multiplier(w):
+				if not w.is_injured and randf() < INJURY_CHANCE * Medical.get_body_injury_multiplier(w) * RivalLife.get_strain(rival, w):
 					hurt.append(w)
 		if card_match.has("title"):
 			_settle_title(rival, card, card_match)
@@ -1547,6 +1576,8 @@ static func weekly_update() -> void:
 				w.is_injured = false
 				w.injury_name = ""
 				w.injury_part = ""
+				w.last_match_day = GameState.get_total_days_elapsed()   # (phase 120) back from injury, not forgotten
+		RivalLife.weekly_update(rival)
 
 
 ## Every 1st of the month: money, moving up or down a tier, folding, recruiting - and a new promotion may launch. (Phase 104) Also its TV
@@ -1568,10 +1599,9 @@ static func monthly_update() -> void:
 			folded_now = true
 			continue
 		_check_tier(rival)
-		# Short of talent: recruit new faces.
-		var short: int = get_target_size(rival) - get_roster(rival).size()
-		if short >= 2:
-			_recruit_new(rival, mini(2, short - 1))
+		# (Phase 120) Wages, then signings for whatever it is short of (RivalLife).
+		RivalLife.pay_wages(rival)
+		RivalLife.recruit(rival)
 		trim_roster(rival)
 		review_tv(rival)
 		train_roster(rival)
@@ -1588,15 +1618,15 @@ static func monthly_update() -> void:
 
 ## (After phase 104) A rival more than TRIM_ABOVE over its target size (its bids for stars and the wrestlers it signs from you can take it
 ## past ROSTER_SLACK; an older save's may be far over) lets go of up to TRIM_PER_MONTH a month - its least valuable people
-## (Bidding.get_value), never a champion, someone in a storyline or a tag team, or one of yours there on loan. They join your
-## free-agent pool, and a notable one is news.
+## (Bidding.get_value), never a champion, someone in a storyline or a tag team, or one of yours there on loan. A notable one is
+## news.
 const TRIM_ABOVE: int = 4
-const TRIM_PER_MONTH: int = 2
+const TRIM_PER_MONTH: Dictionary = {"Global": 8, "National": 5, "Regional": 3, "Independent": 2}
 
 
 static func trim_roster(rival: Rival) -> void:
 	var roster: Array[Wrestler] = get_roster(rival)
-	var excess: int = mini(roster.size() - (get_target_size(rival) + TRIM_ABOVE), TRIM_PER_MONTH)
+	var excess: int = mini(roster.size() - (get_target_size(rival) + TRIM_ABOVE), int(TRIM_PER_MONTH.get(rival.tier, 2)))
 	if excess <= 0:
 		return
 	var busy: Array[String] = []
@@ -1609,16 +1639,9 @@ static func trim_roster(rival: Rival) -> void:
 	var spare: Array[Wrestler] = roster.filter(func(w: Wrestler) -> bool:
 		return w.loan_direction != "out" and not busy.has(w.wrestler_name) and not _holds_a_title(rival, w.wrestler_name))
 	spare.sort_custom(func(a: Wrestler, b: Wrestler) -> bool: return Bidding.get_value(a) < Bidding.get_value(b))
+	# (Phase 120) They go where anyone leaving goes (RivalLife.leave): not all to your free-agent pool, now rosters are full size.
 	for w in spare.slice(0, excess):
-		GameState.other_wrestlers.erase(w)
-		Bidding.clear(w)
-		FreeAgency.add_to_pool(w)
-		rival.loss_streaks.erase(w.wrestler_name)
-		add_log(rival, "Released %s." % w.wrestler_name)
-		if w.popularity >= 60:
-			Inbox.post("Talent", "%s released by %s" % [w.wrestler_name, rival.rival_name],
-				"%s has been let go by %s and is a free agent." % [w.wrestler_name, rival.rival_name],
-				"res://ui/screens/free_agency_screen.tscn", "rival_release:%s" % w.wrestler_name)
+		RivalLife.leave(rival, w, "was released")
 
 
 ## A rival with a big fan base for a few months moves up a tier; one with hardly any slips down.
@@ -1663,12 +1686,16 @@ static func _fold(rival: Rival) -> void:
 		if w.loan_direction == "out":
 			Contracts.end_loan(w)
 			continue
+		released += 1
+		# (Phase 120) A full roster is too many for your free-agent pool: the names go there, everyone else works the independents.
+		if w.popularity < 45 and not w.ever_yours:
+			Lifecycle.sign_with(w, Lifecycle.ELSEWHERE_EMPLOYER, randi_range(12, 40))
+			continue
 		GameState.other_wrestlers.erase(w)
 		FreeAgency.add_to_pool(w)
-		released += 1
 	add_log(rival, "Folded, and released %d wrestlers." % released)
 	Inbox.post("Talent", "%s has folded" % rival.rival_name,
-		"%s has gone out of business. %s are free agents: have a look at the Free Agency screen before another promotion snaps them up." % [rival.rival_name, UITheme.plural(released, "wrestler")],
+		"%s has gone out of business, putting %s out of work. The best of them are free agents: have a look at the Free Agency screen before another promotion snaps them up." % [rival.rival_name, UITheme.plural(released, "wrestler")],
 		"res://ui/screens/free_agency_screen.tscn", "fold:%s" % rival.rival_name)
 
 

@@ -181,11 +181,24 @@ to build next, roughly by value:
   business and big investments - an arena and a streaming service - as late-game uses for cash; since run through the third three-year
   stress test, below, which found a Global promotion piling up cash - $6M -> $109M in three years; since retuned, see it.)
 
-## Recent phases (87-119): what they left open
+## Recent phases (87-120): what they left open
 
 (Older phase history - phases 1-86, the numbered rounds, the post-phase-55 debt sweep, the balance passes, the fan segments and the two
 three-year stress tests - is in ROADMAP_ARCHIVE.md, with their "Not built" notes; phases 72-86 moved there on 2026-09-27. Phase 95's
 prompt called it phase 90, which was taken. Phase 98's prompt called it phase 97, which was taken.)
+
+- Phase 120 (2026-12-30, save v38 unchanged) is built: **life inside rival promotions** (the user: rivals "should be filling out their rosters
+  too... their wrestlers should have happiness levels... being over/under booked will force them to leave"). Rosters of your size (Global about
+  115-175, was 30), signing monthly for what they lack; fuller cards and house shows; morale from use, overwork, card position, losing, pay and
+  money trouble; the unhappy ask out, walk, sit at home, don't renew, or are taken by another rival; a style and a more or less fair booker each;
+  wages; shown on rival profiles through your scouts. Checked with throwaway scenes, old code against new on the same seeds with everything
+  delegated: ACW 1,080 days ($3.7M against $3.9M), GWA 720 ($31.0M against $28.4M), UWA 1,080, and ACW's slot in the Real World database 720 (about
+  1,000 rival wrestlers) - no script errors, nobody on two rosters, no champion or storyline left behind by someone leaving. Rosters held;
+  about 20-30% of people leave a year; fair bookers' morale 57-61, the worst (0.32) fell to 40 with 8 of 35 wanting out. Days take as long
+  as before. A save made on the old code loaded and filled up in about nine months.
+  - Not built: brands, factions or more storyline kinds for rivals (planned: phase 123); rivals firing a bad booker; their house shows aren't
+    listed; no trades between rivals; a wrestler's mood there doesn't colour their opinion of you.
+  - Seen, not new: Independent rivals nearly all fold within three years (old code too).
 
 - Phase 119 (2026-12-29, save v38 unchanged) is built: **layout fixes, a real world map and a GitHub page**. From the user's screenshots:
   the Investments tab no longer pushes Finances off screen (nor long TV lists on rival profiles and the event page, nor a long group name in
